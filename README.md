@@ -32,6 +32,11 @@ npm run lint
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the static export and
 publishes `out/` to GitHub Pages. The site is served from the `/rt-auto-solutions` sub-path.
 
+**One-time prerequisite:** GitHub Pages must be enabled for the repository with GitHub Actions
+as the source. Go to **Settings → Pages → Build and deployment → Source** and choose
+**GitHub Actions**. The workflow's built-in token can deploy to an existing Pages site but
+cannot create one. After Pages is enabled, re-run the workflow (or push to `main`).
+
 ## Quote form
 
 The quote form has no backend. It validates the fields in the browser and opens the visitor's
