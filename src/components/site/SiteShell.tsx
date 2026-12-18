@@ -48,7 +48,7 @@ export default function SiteShell() {
     <MotionConfig reducedMotion="user">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:inline-flex focus:min-h-11 focus:items-center focus:bg-orange focus:px-5 focus:py-3 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-[0.14em] focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:inline-flex focus:min-h-11 focus:items-center focus:bg-accent focus:px-5 focus:py-3 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-[0.14em] focus:text-white"
       >
         Skip to main content
       </a>
@@ -82,10 +82,10 @@ export default function SiteShell() {
         toastOptions={{
           classNames: {
             toast:
-              "cn-toast !rounded-none !border !border-bone/20 !bg-coal !text-bone !shadow-2xl",
+              "cn-toast !rounded-none !border !border-white/15 !bg-surface-dark !text-white !shadow-2xl",
             description: "!text-muted-dark",
-            actionButton: "!bg-orange !text-ink",
-            cancelButton: "!bg-coal-3 !text-bone",
+            actionButton: "!bg-accent !text-white",
+            cancelButton: "!bg-dark !text-white",
           },
         }}
       />

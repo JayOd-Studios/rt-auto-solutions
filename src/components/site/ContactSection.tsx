@@ -14,8 +14,9 @@ import { SITE } from "@/lib/site";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * EFFECT: "Contact Ledger": GSAP ScrollTrigger slides the address, phone and email
- * blocks in with a stagger, then draws their hairline rules.
+ * EFFECT: "Contact Ledger" — GSAP ScrollTrigger slides the address, phone and email
+ * rows in with a soft stagger, and the hours panel follows. Motion is off for
+ * reduced motion, so every row sits in its final place.
  */
 export default function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -59,25 +60,25 @@ export default function ContactSection() {
       id="contact"
       ref={sectionRef}
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 border-t border-ink/10 bg-bone-2 py-20 text-ink md:scroll-mt-24 md:py-28"
+      className="scroll-mt-20 border-t border-ink/10 bg-white py-20 text-ink md:scroll-mt-24 md:py-28"
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <BlurFade inView>
-              <p className="label-mono flex items-center gap-3 text-orange-ink">
-                <span aria-hidden="true" className="inline-block h-px w-7 bg-orange-ink" />
+              <p className="label-mono flex items-center gap-3 text-accent">
+                <span aria-hidden="true" className="inline-block h-px w-7 bg-accent" />
                 05 — Contact
               </p>
             </BlurFade>
             <BlurFade inView delay={0.06} offset={16}>
               <h2
                 id="contact-heading"
-                className="mt-4 font-display text-[clamp(2.4rem,6vw,5.2rem)] uppercase leading-[0.9] tracking-[-0.004em] text-ink"
+                className="mt-4 font-display text-[clamp(2.4rem,6vw,5.2rem)] uppercase leading-[0.9] tracking-[-0.004em] text-heading"
               >
                 Find the shop on
                 <br />
-                <span className="text-orange-ink">Baird Place.</span>
+                <span className="text-accent">Baird Place.</span>
               </h2>
             </BlurFade>
             <BlurFade inView delay={0.12} offset={14}>
@@ -93,7 +94,7 @@ export default function ContactSection() {
                 className="grid gap-3 border-b border-ink/15 py-6 sm:grid-cols-[140px_1fr] sm:gap-6"
               >
                 <p className="label-mono flex items-center gap-2 pt-2 text-muted-light">
-                  <MapPin aria-hidden="true" className="size-3.5 text-orange-ink" />
+                  <MapPin aria-hidden="true" className="size-3.5 text-accent" />
                   Address
                 </p>
                 <div>
@@ -108,7 +109,7 @@ export default function ContactSection() {
                     rel="noopener noreferrer"
                     className={cn(
                       buttonVariants({ size: "lg" }),
-                      "group mt-4 inline-flex h-11 min-h-11 items-center gap-2 rounded-none border border-ink/25 bg-transparent px-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-bone focus-visible:ring-2 focus-visible:ring-orange-ink",
+                      "group mt-4 inline-flex h-11 min-h-11 items-center gap-2 rounded-none border border-ink/25 bg-transparent px-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
                     )}
                   >
                     Open in Google Maps
@@ -125,13 +126,13 @@ export default function ContactSection() {
                 className="grid gap-3 border-b border-ink/15 py-6 sm:grid-cols-[140px_1fr] sm:gap-6"
               >
                 <p className="label-mono flex items-center gap-2 pt-2 text-muted-light">
-                  <Phone aria-hidden="true" className="size-3.5 text-orange-ink" />
+                  <Phone aria-hidden="true" className="size-3.5 text-accent" />
                   Phone
                 </p>
                 <div>
                   <a
                     href={SITE.phoneHref}
-                    className="inline-flex min-h-11 items-center font-display text-[clamp(1.9rem,3.4vw,2.75rem)] uppercase leading-none tracking-[0.01em] text-ink underline decoration-transparent decoration-2 underline-offset-8 transition-colors hover:text-orange-ink hover:decoration-orange-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-ink"
+                    className="inline-flex min-h-11 items-center font-display text-[clamp(1.9rem,3.4vw,2.75rem)] uppercase leading-none tracking-[0.01em] text-ink underline decoration-transparent decoration-2 underline-offset-8 transition-colors hover:text-accent-dark hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                   >
                     {SITE.phoneDisplay}
                   </a>
@@ -146,13 +147,13 @@ export default function ContactSection() {
                 className="grid gap-3 border-b border-ink/15 py-6 sm:grid-cols-[140px_1fr] sm:gap-6"
               >
                 <p className="label-mono flex items-center gap-2 pt-2 text-muted-light">
-                  <Mail aria-hidden="true" className="size-3.5 text-orange-ink" />
+                  <Mail aria-hidden="true" className="size-3.5 text-accent" />
                   Email
                 </p>
                 <div>
                   <a
                     href={`mailto:${SITE.email}`}
-                    className="inline-flex min-h-11 flex-wrap items-center break-all font-mono text-base font-medium text-ink underline decoration-orange decoration-2 underline-offset-[6px] transition-colors hover:text-orange-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-ink md:text-lg"
+                    className="inline-flex min-h-11 flex-wrap items-center break-all font-mono text-base font-medium text-ink underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:text-lg"
                   >
                     {SITE.email}
                   </a>

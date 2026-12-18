@@ -5,7 +5,6 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle, CheckCircle2, Info, Mail, Phone } from "lucide-react";
 import { toast } from "sonner";
-import Magnet from "@/components/Magnet";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { Separator } from "@/components/ui/separator";
@@ -148,16 +147,16 @@ function launchMailto(href: string) {
 }
 
 const fieldClass =
-  "h-12 min-h-11 w-full rounded-none border border-bone/25 bg-coal-2 px-3.5 text-base text-bone placeholder:text-[#948e83] transition-colors focus-visible:border-orange focus-visible:ring-2 focus-visible:ring-orange/60 aria-invalid:border-[#ff9a7d] aria-invalid:ring-2 aria-invalid:ring-[#ff9a7d]/30";
+  "h-12 min-h-11 w-full rounded-none border border-ink/20 bg-white px-3.5 text-base text-ink placeholder:text-[#7a716b] transition-colors focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/35 aria-invalid:border-danger aria-invalid:ring-2 aria-invalid:ring-danger/25";
 
-const labelClass = "label-mono block text-[#d4cfc4]";
+const labelClass = "label-mono block text-ink";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
     <p
       id={id}
-      className="mt-1.5 flex items-start gap-1.5 font-mono text-[11px] leading-snug tracking-[0.01em] text-[#ffb39d]"
+      className="mt-1.5 flex items-start gap-1.5 font-mono text-[11px] leading-snug tracking-[0.01em] text-danger"
     >
       <AlertCircle aria-hidden="true" className="mt-px size-3.5 shrink-0" />
       <span>{message}</span>
@@ -166,10 +165,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 /**
- * EFFECTS:
- *  - "Beam Focus": Magic UI BorderBeam traces the quote panel border (this panel only).
- *  - "Form Swap": Motion springs cross-fade between the form and the success state;
- *    Magnet pulls the submit button slightly toward the cursor.
+ * EFFECT: "Beam Focus" — Magic UI BorderBeam traces the quote panel border (this panel
+ * only) in blue; Motion swaps the form and the success panel with a short cross-fade.
  */
 export default function QuoteSection({
   selection,
@@ -241,21 +238,21 @@ export default function QuoteSection({
     <section
       id="quote"
       aria-labelledby="quote-heading"
-      className="relative scroll-mt-20 border-t border-ink/10 bg-bone py-20 text-ink md:scroll-mt-24 md:py-28"
+      className="relative scroll-mt-20 border-t border-ink/10 bg-light py-20 text-ink md:scroll-mt-24 md:py-28"
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <BlurFade inView>
-              <p className="label-mono flex items-center gap-3 text-orange-ink">
-                <span aria-hidden="true" className="inline-block h-px w-7 bg-orange-ink" />
+              <p className="label-mono flex items-center gap-3 text-accent">
+                <span aria-hidden="true" className="inline-block h-px w-7 bg-accent" />
                 04 — Request a Quote
               </p>
             </BlurFade>
             <BlurFade inView delay={0.06} offset={16}>
               <h2
                 id="quote-heading"
-                className="mt-4 font-display text-[clamp(2.4rem,5.2vw,4.4rem)] uppercase leading-[0.9] tracking-[-0.004em] text-ink"
+                className="mt-4 font-display text-[clamp(2.4rem,5.2vw,4.4rem)] uppercase leading-[0.9] tracking-[-0.004em] text-heading"
               >
                 Tell us what is going on with your car.
               </h2>
@@ -270,9 +267,9 @@ export default function QuoteSection({
             <BlurFade inView delay={0.16} offset={14}>
               <a
                 href={SITE.phoneHref}
-                className="mt-6 inline-flex min-h-12 items-center gap-3 border border-ink/20 bg-bone-2 px-4 py-3 transition-colors hover:border-orange-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-ink"
+                className="mt-6 inline-flex min-h-12 items-center gap-3 border border-ink/15 bg-white px-4 py-3 transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                <Phone aria-hidden="true" className="size-4 shrink-0 text-orange-ink" />
+                <Phone aria-hidden="true" className="size-4 shrink-0 text-accent" />
                 <span className="flex flex-col leading-tight">
                   <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-light">
                     Call the shop
@@ -295,9 +292,9 @@ export default function QuoteSection({
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,12,11,0)_55%,rgba(12,12,11,0.88)_100%)]"
+                  className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,6,6,0)_55%,rgba(6,6,6,0.9)_100%)]"
                 />
-                <p className="absolute inset-x-0 bottom-0 p-4 font-mono text-[10.5px] uppercase tracking-[0.16em] text-bone">
+                <p className="absolute inset-x-0 bottom-0 p-4 font-mono text-[10.5px] uppercase tracking-[0.16em] text-white">
                   Every vehicle treated like our own
                 </p>
               </div>
@@ -308,7 +305,7 @@ export default function QuoteSection({
             <BlurFade inView delay={0.08} offset={18}>
               <div
                 ref={formTopRef}
-                className="relative overflow-hidden rounded-none border border-bone/15 bg-coal p-5 text-bone sm:p-7 md:p-10"
+                className="relative overflow-hidden rounded-none border border-ink/12 bg-white p-5 text-ink shadow-[0_1px_2px_rgba(52,44,38,0.04),0_24px_48px_-32px_rgba(52,44,38,0.28)] sm:p-7 md:p-10"
               >
                 <div
                   aria-hidden="true"
@@ -317,8 +314,8 @@ export default function QuoteSection({
                   <BorderBeam
                     size={320}
                     duration={10}
-                    colorFrom="#ff5a1a"
-                    colorTo="#ffd0a8"
+                    colorFrom="#1565c0"
+                    colorTo="#64b5f6"
                     borderWidth={2}
                   />
                 </div>
@@ -332,21 +329,21 @@ export default function QuoteSection({
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <div className="flex items-start gap-3 border border-bone/15 bg-coal-2 px-4 py-3.5">
-                        <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-orange" />
-                        <p className="text-[14px] leading-relaxed text-[#e0dbd1] md:text-[15px]">
-                          <strong className="font-semibold text-bone">
+                      <div className="flex items-start gap-3 border border-ink/12 bg-light px-4 py-3.5">
+                        <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
+                        <p className="text-[14px] leading-relaxed text-ink md:text-[15px]">
+                          <strong className="font-semibold text-ink">
                             This form opens your email app.
                           </strong>{" "}
                           Submitting fills in an email to{" "}
-                          <span className="whitespace-nowrap font-mono text-[13px] text-orange-soft">
+                          <span className="whitespace-nowrap font-mono text-[13px] text-accent">
                             {SITE.email}
                           </span>{" "}
                           with your details. Nothing is sent from this website.
                         </p>
                       </div>
 
-                      <Separator className="mt-5 bg-bone/12" />
+                      <Separator className="mt-5 bg-ink/12" />
 
                       <form
                         onSubmit={handleSubmit}
@@ -356,7 +353,7 @@ export default function QuoteSection({
                       >
                         <div className="md:col-span-3">
                           <label htmlFor="quote-name" className={labelClass}>
-                            Name <span className="text-orange">(required)</span>
+                            Name <span className="text-accent">(required)</span>
                           </label>
                           <Input
                             id="quote-name"
@@ -376,7 +373,7 @@ export default function QuoteSection({
 
                         <div className="md:col-span-3">
                           <label htmlFor="quote-email" className={labelClass}>
-                            Email <span className="text-orange">(required)</span>
+                            Email <span className="text-accent">(required)</span>
                           </label>
                           <Input
                             id="quote-email"
@@ -397,7 +394,7 @@ export default function QuoteSection({
 
                         <div className="md:col-span-2">
                           <label htmlFor="quote-year" className={labelClass}>
-                            Vehicle year <span className="text-orange">(required)</span>
+                            Vehicle year <span className="text-accent">(required)</span>
                           </label>
                           <Input
                             id="quote-year"
@@ -421,7 +418,7 @@ export default function QuoteSection({
 
                         <div className="md:col-span-2">
                           <label htmlFor="quote-make" className={labelClass}>
-                            Make <span className="text-orange">(required)</span>
+                            Make <span className="text-accent">(required)</span>
                           </label>
                           <Input
                             id="quote-make"
@@ -441,7 +438,7 @@ export default function QuoteSection({
 
                         <div className="md:col-span-2">
                           <label htmlFor="quote-model" className={labelClass}>
-                            Model <span className="text-orange">(required)</span>
+                            Model <span className="text-accent">(required)</span>
                           </label>
                           <Input
                             id="quote-model"
@@ -461,7 +458,7 @@ export default function QuoteSection({
 
                         <div className="md:col-span-6">
                           <label htmlFor="quote-service" className={labelClass}>
-                            Service needed <span className="text-orange">(required)</span>
+                            Service needed <span className="text-accent">(required)</span>
                           </label>
                           <Select
                             value={values.service || null}
@@ -472,16 +469,16 @@ export default function QuoteSection({
                               aria-required="true"
                               aria-invalid={Boolean(errors.service)}
                               aria-describedby={errors.service ? "quote-service-error" : undefined}
-                              className="mt-2 h-12! min-h-11 w-full min-w-0 rounded-none! border-bone/25 bg-coal-2 px-3.5 text-base text-bone data-placeholder:text-[#948e83] focus-visible:border-orange focus-visible:ring-2 focus-visible:ring-orange/60 aria-invalid:border-[#ff9a7d]"
+                              className="mt-2 h-12! min-h-11 w-full min-w-0 rounded-none! border-ink/20 bg-white px-3.5 text-base text-ink data-placeholder:text-[#7a716b] focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/35 aria-invalid:border-danger"
                             >
                               <SelectValue placeholder="Select a service" />
                             </SelectTrigger>
-                            <SelectContent className="rounded-none border border-bone/15 bg-[#1c1b19] text-bone">
+                            <SelectContent className="rounded-none border border-ink/15 bg-white text-ink">
                               {SERVICE_NAMES.map((name) => (
                                 <SelectItem
                                   key={name}
                                   value={name}
-                                  className="min-h-11 rounded-none px-3 text-[15px] focus:bg-orange focus:text-ink"
+                                  className="min-h-11 rounded-none px-3 text-[15px] focus:bg-accent focus:text-white"
                                 >
                                   {name}
                                 </SelectItem>
@@ -493,7 +490,7 @@ export default function QuoteSection({
 
                         <div className="md:col-span-6">
                           <label htmlFor="quote-description" className={labelClass}>
-                            Description <span className="text-orange">(required)</span>
+                            Description <span className="text-accent">(required)</span>
                           </label>
                           <Textarea
                             id="quote-description"
@@ -513,7 +510,7 @@ export default function QuoteSection({
                           />
                           <p
                             id="quote-description-hint"
-                            className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted-dark"
+                            className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted-light"
                           >
                             The more detail you give, the more useful our reply will be.
                           </p>
@@ -521,33 +518,20 @@ export default function QuoteSection({
                         </div>
 
                         <div className="flex flex-col gap-4 md:col-span-6 md:flex-row md:items-center md:justify-between">
-                          <Magnet
-                            padding={50}
-                            magnetStrength={13}
-                            maxOffset={6}
-                            wrapperClassName="inline-block self-start"
+                          <Button
+                            type="submit"
+                            size="lg"
+                            className="group h-13 min-h-12 items-center gap-2.5 rounded-none bg-accent px-7 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-accent-dark hover:text-white focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                           >
-                            <motion.div
-                              whileHover={{ y: -2 }}
-                              whileTap={{ scale: 0.97 }}
-                              transition={{ type: "spring", stiffness: 420, damping: 26 }}
+                            Open my email draft
+                            <span
+                              aria-hidden="true"
+                              className="text-base leading-none transition-transform duration-200 group-hover:translate-x-1"
                             >
-                              <Button
-                                type="submit"
-                                size="lg"
-                                className="group h-13 min-h-12 items-center gap-2.5 rounded-none bg-orange px-7 font-mono text-xs font-bold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-bone hover:text-ink focus-visible:ring-2 focus-visible:ring-bone"
-                              >
-                                Open my email draft
-                                <span
-                                  aria-hidden="true"
-                                  className="text-base leading-none transition-transform duration-200 group-hover:translate-x-1"
-                                >
-                                  →
-                                </span>
-                              </Button>
-                            </motion.div>
-                          </Magnet>
-                          <p className="max-w-xs font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.1em] text-muted-dark">
+                              →
+                            </span>
+                          </Button>
+                          <p className="max-w-xs font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.1em] text-muted-light">
                             Opens your email app. No email is sent from this site.
                           </p>
                         </div>
@@ -564,24 +548,24 @@ export default function QuoteSection({
                       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       className="py-2"
                     >
-                      <span className="grid size-14 place-items-center bg-orange text-ink">
+                      <span className="grid size-14 place-items-center bg-accent text-white">
                         <CheckCircle2 aria-hidden="true" className="size-7" />
                       </span>
-                      <p className="label-mono mt-5 text-orange">Step 1 of 2 done</p>
-                      <h3 className="mt-2 font-display text-[clamp(2rem,4vw,3.2rem)] uppercase leading-[0.95] text-bone">
+                      <p className="label-mono mt-5 text-accent">Step 1 of 2 done</p>
+                      <h3 className="mt-2 font-display text-[clamp(2rem,4vw,3.2rem)] uppercase leading-[0.95] text-heading">
                         Your email draft is ready.
                       </h3>
-                      <p className="mt-4 max-w-xl text-base leading-relaxed text-[#d4cfc4]">
+                      <p className="mt-4 max-w-xl text-base leading-relaxed text-ink">
                         We opened your email app with these details addressed to{" "}
-                        <span className="font-mono text-[14px] text-orange-soft">{SITE.email}</span>
-                        . Review the draft and press send. Your request is not sent until you do.
+                        <span className="font-mono text-[14px] text-accent">{SITE.email}</span>.
+                        Review the draft and press send. Your request is not sent until you do.
                       </p>
 
-                      <dl className="mt-7 grid gap-x-8 gap-y-4 border border-bone/15 bg-coal-2 p-5 sm:grid-cols-2 md:p-6">
+                      <dl className="mt-7 grid gap-x-8 gap-y-4 border border-ink/12 bg-light p-5 sm:grid-cols-2 md:p-6">
                         {(Object.keys(FIELD_IDS) as (keyof FormValues)[]).map((key) => (
                           <div key={key} className={key === "description" ? "sm:col-span-2" : undefined}>
-                            <dt className="label-mono text-muted-dark">{FIELD_LABELS[key]}</dt>
-                            <dd className="mt-1 break-words text-[15px] leading-relaxed text-bone">
+                            <dt className="label-mono text-muted-light">{FIELD_LABELS[key]}</dt>
+                            <dd className="mt-1 break-words text-[15px] leading-relaxed text-ink">
                               {values[key]}
                             </dd>
                           </div>
@@ -596,7 +580,7 @@ export default function QuoteSection({
                             launchMailto(lastMailtoRef.current);
                             toast.info("Opening your email app again…");
                           }}
-                          className="h-12 min-h-12 items-center gap-2 rounded-none bg-orange px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-bone focus-visible:ring-2 focus-visible:ring-bone"
+                          className="h-12 min-h-12 items-center gap-2 rounded-none bg-accent px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-accent-dark hover:text-white focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                         >
                           <Mail aria-hidden="true" className="size-4" />
                           Open the email draft again
@@ -606,24 +590,24 @@ export default function QuoteSection({
                           size="lg"
                           variant="outline"
                           onClick={startOver}
-                          className="h-12 min-h-12 items-center rounded-none border-bone/30 bg-transparent px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-bone transition-colors hover:border-bone hover:bg-bone hover:text-ink focus-visible:ring-2 focus-visible:ring-orange"
+                          className="h-12 min-h-12 items-center rounded-none border-ink/25 bg-transparent px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                         >
                           Start a new request
                         </Button>
                       </div>
 
-                      <p className="mt-5 text-sm leading-relaxed text-muted-dark">
+                      <p className="mt-5 text-sm leading-relaxed text-muted-light">
                         No email app opened? Email us directly at{" "}
                         <a
                           href={`mailto:${SITE.email}`}
-                          className="font-mono text-[13px] text-orange-soft underline decoration-orange decoration-2 underline-offset-4 hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                          className="font-mono text-[13px] text-accent underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           {SITE.email}
                         </a>{" "}
                         or call{" "}
                         <a
                           href={SITE.phoneHref}
-                          className="font-mono text-[13px] text-orange-soft underline decoration-orange decoration-2 underline-offset-4 hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                          className="font-mono text-[13px] text-accent underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           {SITE.phoneDisplay}
                         </a>
@@ -641,7 +625,7 @@ export default function QuoteSection({
                 href={SITE.phoneHref}
                 className={cn(
                   buttonVariants({ variant: "link" }),
-                  "inline-flex min-h-11 items-center p-0 font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-orange-ink underline decoration-orange decoration-2 underline-offset-4 hover:text-ink",
+                  "inline-flex min-h-11 items-center p-0 font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-accent underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-dark",
                 )}
               >
                 Call {SITE.phoneDisplay}

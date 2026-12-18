@@ -9,17 +9,17 @@
   --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 
-  --color-coal: var(--coal);
-  --color-coal-2: var(--coal-2);
-  --color-coal-3: var(--coal-3);
-  --color-bone: var(--bone);
-  --color-bone-2: var(--bone-2);
+  /* RT Auto Solutions brand tokens */
   --color-ink: var(--ink);
-  --color-orange: var(--orange);
-  --color-orange-ink: var(--orange-ink);
-  --color-orange-soft: var(--orange-soft);
-  --color-muted-dark: var(--muted-dark);
+  --color-heading: var(--heading);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-on-dark: var(--accent-on-dark);
+  --color-light: var(--light);
+  --color-dark: var(--dark);
+  --color-surface-dark: var(--dark-2);
   --color-muted-light: var(--muted-light);
+  --color-muted-dark: var(--muted-dark);
+  --color-danger: var(--danger);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -57,46 +57,49 @@
 }
 
 :root {
-  /* RT Auto Solutions palette: charcoal, off-white, safety orange */
-  --coal: #121211;
-  --coal-2: #1a1917;
-  --coal-3: #24221f;
-  --bone: #f2eee6;
-  --bone-2: #e7e2d7;
-  --ink: #161513;
-  --orange: #ff5a1a;
-  --orange-ink: #b23a09;
-  --orange-soft: #ffb692;
-  --muted-dark: #bab4a9;
-  --muted-light: #565149;
+  /* RT Auto Solutions colour scheme (exact values) */
+  --white: #ffffff;
+  --ink: #342c26;
+  --heading: #1e88e5;
+  --accent: #1565c0;
+  --accent-dark: #0d47a1;
+  --accent-on-dark: #64b5f6;
+  --light: #f9f7f6;
+  --dark: #060606;
+  --dark-2: #252525;
 
-  --background: var(--bone);
+  /* Accessible support shades derived from the palette */
+  --muted-light: #6b625c;
+  --muted-dark: #b8b8b8;
+  --danger: #b3261e;
+
+  /* shadcn/ui semantic tokens */
+  --background: #ffffff;
   --foreground: var(--ink);
-  --card: var(--bone);
+  --card: #ffffff;
   --card-foreground: var(--ink);
-  --popover: #1c1b19;
-  --popover-foreground: var(--bone);
-  --primary: var(--orange);
-  --primary-foreground: var(--ink);
-  --secondary: #e1dcd0;
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--accent);
+  --primary-foreground: #ffffff;
+  --secondary: var(--light);
   --secondary-foreground: var(--ink);
-  --muted: #e1dcd0;
+  --muted: var(--light);
   --muted-foreground: var(--muted-light);
-  --accent: #2a2825;
-  --accent-foreground: var(--bone);
-  --destructive: #ff9a7d;
-  --border: rgba(22, 21, 19, 0.14);
-  --input: rgba(242, 238, 230, 0.24);
-  --ring: var(--orange);
+  --accent-foreground: #ffffff;
+  --destructive: var(--danger);
+  --border: rgba(52, 44, 38, 0.14);
+  --input: rgba(52, 44, 38, 0.22);
+  --ring: var(--accent);
   --radius: 0.125rem;
-  --sidebar: var(--coal);
-  --sidebar-foreground: var(--bone);
-  --sidebar-primary: var(--orange);
-  --sidebar-primary-foreground: var(--ink);
-  --sidebar-accent: var(--coal-3);
-  --sidebar-accent-foreground: var(--bone);
-  --sidebar-border: rgba(242, 238, 230, 0.12);
-  --sidebar-ring: var(--orange);
+  --sidebar: var(--dark);
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: var(--accent);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--dark-2);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-ring: var(--accent);
 }
 
 @layer base {
@@ -117,12 +120,12 @@
   }
 
   ::selection {
-    background: var(--orange);
-    color: var(--ink);
+    background: var(--accent);
+    color: #ffffff;
   }
 
   :focus-visible {
-    outline-color: var(--orange);
+    outline-color: var(--accent);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -149,29 +152,50 @@
   text-transform: uppercase;
 }
 
-/* Fine diagonal hatch for dark bands */
-@utility hatch-dark {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(242, 238, 230, 0.045) 0,
-    rgba(242, 238, 230, 0.045) 1px,
-    transparent 1px,
-    transparent 11px
-  );
-}
-
-/* Subtle blueprint grid for the process band */
-@utility grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(242, 238, 230, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(242, 238, 230, 0.05) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
 /* Sonner toast tuned to the shop palette */
 .cn-toast {
   font-family: var(--font-mono) !important;
   font-size: 0.8125rem !important;
   letter-spacing: 0.02em;
   border-radius: 2px !important;
+}
+
+/*
+ * Magic UI TextReveal (Why us promise): Anton display type, white on the dark
+ * band. The unrevealed words sit at low opacity; each word reaches #ffffff.
+ */
+.promise-reveal > div {
+  height: 100vh;
+  padding-top: 5.5rem;
+  padding-bottom: 1rem;
+}
+
+.promise-reveal > div > span {
+  color: rgba(255, 255, 255, 0.42);
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.85rem, 6vw, 4.3rem);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.promise-reveal > div > span > span {
+  margin-inline: 0.2em;
+}
+
+.promise-reveal > div > span > span > span:last-child {
+  color: #ffffff;
+}
+
+/* React Bits Stepper (process on mobile): 44px tap targets, square corners */
+.stepper-rt button {
+  min-height: 44px;
+  border-radius: 0 !important;
+}
+
+.stepper-rt span[class*="rounded-["] {
+  border-radius: 0 !important;
 }

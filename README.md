@@ -10,8 +10,20 @@ Built by JayOd Studios.
 - Next.js 16 (App Router, static export) and React 19
 - Tailwind CSS v4 and shadcn/ui (Base UI primitives)
 - Motion (Framer Motion) and GSAP ScrollTrigger
-- React Bits components: SplitText, ScrollVelocity, SpotlightCard, Magnet
-- Magic UI components: BlurFade, BorderBeam, AnimatedList
+- React Bits components: SplitText, ScrollVelocity, SpotlightCard, Stepper (process on mobile)
+- Magic UI components: BlurFade, BorderBeam, AnimatedBeam, TextReveal, DotPattern
+- Animate UI component: Accordion (Radix + Motion, services section)
+
+## Colour scheme
+
+Exact tokens in `src/app/globals.css`:
+
+- Background and surface: `#ffffff`
+- Default text: `#342c26`
+- Headings (light sections): `#1e88e5`
+- Accent: `#1565c0` (hover `#0d47a1`; on dark surfaces `#64b5f6` for small text)
+- Light section background: `#f9f7f6`
+- Dark sections: background `#060606`, text and headings `#ffffff`, surface `#252525`
 
 ## Local development
 
@@ -54,8 +66,6 @@ Photos are from Pexels (free Pexels license), cropped, colour-graded and convert
 
 - Hero / Open Graph: https://www.pexels.com/photo/7564863/
 - Engine bay: https://www.pexels.com/photo/4116224/
-- Lift work: https://www.pexels.com/photo/31097241/
-- Shop floor band: https://www.pexels.com/photo/8985667/
 - Hands on engine: https://www.pexels.com/photo/4315572/
 
 Swap these for photos of the real shop and team when they are available.

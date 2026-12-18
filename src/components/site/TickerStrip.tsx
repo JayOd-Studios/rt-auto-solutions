@@ -10,8 +10,9 @@ const TICKER_ITEMS = [
 ];
 
 /**
- * EFFECT: "Ticker Velocity" — React Bits ScrollVelocity. The strip drifts on its own
- * and speeds up, reverses and skews with page scroll velocity. Static with reduced motion.
+ * EFFECT: "Ticker Velocity" — React Bits ScrollVelocity. The blue strip drifts on its own
+ * and speeds up, reverses and skews with page scroll velocity. It stops in its start
+ * position with reduced motion.
  */
 export default function TickerStrip() {
   const row = (
@@ -21,7 +22,7 @@ export default function TickerStrip() {
           <span>{item}</span>
           <span
             aria-hidden="true"
-            className="mx-5 inline-block size-2.5 rotate-45 bg-ink md:mx-8 md:size-3.5"
+            className="mx-5 inline-block size-2.5 rotate-45 bg-white/70 md:mx-8 md:size-3.5"
           />
         </span>
       ))}
@@ -31,7 +32,7 @@ export default function TickerStrip() {
   return (
     <section
       aria-label="Services at RT Auto Solutions: Diagnostics, Brakes, Tires, Inspections, A/C and Maintenance"
-      className="relative overflow-hidden border-y-2 border-ink/20 bg-orange py-4 text-ink md:py-5"
+      className="relative overflow-hidden bg-accent py-4 text-white md:py-5"
     >
       <ScrollVelocity
         texts={[row]}
@@ -43,6 +44,7 @@ export default function TickerStrip() {
         skewWithVelocity={2}
         fontSize="clamp(1.7rem, 4.6vw, 3.6rem)"
         fontWeight={400}
+        color="#ffffff"
         className="font-display uppercase leading-none tracking-[0.015em]"
       />
     </section>

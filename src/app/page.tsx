@@ -58,7 +58,7 @@ export default function Home() {
       />
       <SiteShell />
       <noscript>
-        <div style={{ padding: "1rem", textAlign: "center", background: "#121211", color: "#f2eee6" }}>
+        <div style={{ padding: "1rem", textAlign: "center", background: "#060606", color: "#ffffff" }}>
           <p>
             RT Auto Solutions — {SITE.address.full}. Phone: {SITE.phoneDisplay}. Email: {SITE.email}.
           </p>
