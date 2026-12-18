@@ -1,5 +1,6 @@
 export const SITE = {
   name: "RT Auto Solutions",
+  legalName: "RT Auto Solutions Inc.",
   phoneDisplay: "+1 (709) 351-2408",
   phoneHref: "tel:+17093512408",
   email: "inquiry@rt-autosolutions.ca",
@@ -14,14 +15,31 @@ export const SITE = {
   mapUrl:
     "https://www.google.com/maps/search/?api=1&query=RT+Auto+Solutions%2C+61+Baird+Place%2C+St.+John%27s%2C+NL+A1B+2A7",
   siteUrl: "https://jayod-studios.github.io/rt-auto-solutions/",
+  logoOnBlack: "/assets/rt-auto-logo-on-black.png",
+  logoTransparent: "/assets/rt-auto-logo-transparent.png",
+  heroPhoto: "/assets/hero-engine.jpg",
 } as const;
 
+/** Main navigation, in order. */
 export const NAV_LINKS = [
-  { label: "Services", href: "#services" },
-  { label: "Why Us", href: "#why-us" },
-  { label: "Process", href: "#process" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About us", href: "/about" },
+  { label: "Services", href: "/services" },
 ] as const;
+
+export const CONTACT_LINK = { label: "Contact", href: "/contact" } as const;
+
+/** "More info" dropdown links. */
+export const MORE_LINKS = [
+  { label: "Service Details", href: "/service-details" },
+  { label: "Project Details", href: "/project-details" },
+  { label: "Quote Form", href: "/quote" },
+  { label: "Terms", href: "/terms" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "404", href: "/404" },
+] as const;
+
+export const FOOTER_EXPLORE = [...NAV_LINKS, CONTACT_LINK] as const;
 
 export type DayHours = {
   name: string;

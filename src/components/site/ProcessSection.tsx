@@ -1,66 +1,41 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
+import Link from "next/link";
 import { useReducedMotion } from "motion/react";
 import { CalendarCheck, Search, Check, Car, type LucideIcon } from "lucide-react";
 import { AnimatedBeam } from "@/components/ui/animated-beam";
 import { DotPattern } from "@/components/ui/dot-pattern";
 import { BlurFade } from "@/components/ui/blur-fade";
 import Stepper, { Step } from "@/components/Stepper";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { PROCESS_STEPS } from "@/lib/content";
 
-const STEPS: { n: string; title: string; body: string; icon: LucideIcon }[] = [
-  {
-    n: "01",
-    title: "Book",
-    body: "Call, email or send the quote form. Tell us what the vehicle is doing and pick a time that works, or drop in during shop hours.",
-    icon: CalendarCheck,
-  },
-  {
-    n: "02",
-    title: "Diagnose",
-    body: "We inspect and test the vehicle, then explain what we found, what it needs and what it will cost, in plain language.",
-    icon: Search,
-  },
-  {
-    n: "03",
-    title: "Approve",
-    body: "Nothing is repaired until you approve the work and the price. No surprises at pickup.",
-    icon: Check,
-  },
-  {
-    n: "04",
-    title: "Pickup",
-    body: "Pick up your vehicle and get back on the road with confidence. We explain what was done and answer your questions.",
-    icon: Car,
-  },
-];
+const STEP_ICONS: LucideIcon[] = [CalendarCheck, Search, Check, Car];
 
-/** Blue beam colours for the dark band. */
-const BEAM_START = "#64b5f6";
-const BEAM_STOP = "#1565c0";
-const BEAM_BASE = "#ffffff";
+/** Silver beam colours for the dark band. */
+const BEAM_START = "#e8e8e8";
+const BEAM_STOP = "#c3bcbb";
+const BEAM_BASE = "#c3bcbb";
 
 const stepperVars = {
   "--stepper-ink": "#ffffff",
-  "--stepper-muted": "#b8b8b8",
-  "--stepper-faint": "rgba(255, 255, 255, 0.3)",
-  "--stepper-ring": "#64b5f6",
+  "--stepper-muted": "#c3bcbb",
+  "--stepper-faint": "rgba(195, 188, 187, 0.35)",
+  "--stepper-ring": "#c3bcbb",
   "--stepper-well": "#060606",
-  "--stepper-track": "rgba(255, 255, 255, 0.14)",
-  "--stepper-hover-fill": "rgba(255, 255, 255, 0.06)",
-  "--stepper-tile": "#252525",
-  "--stepper-tile-edge": "rgba(255, 255, 255, 0.16)",
+  "--stepper-track": "rgba(195, 188, 187, 0.2)",
+  "--stepper-hover-fill": "rgba(195, 188, 187, 0.08)",
+  "--stepper-tile": "#000000",
+  "--stepper-tile-edge": "rgba(195, 188, 187, 0.3)",
   "--stepper-tile-highlight": "rgba(255, 255, 255, 0.06)",
   "--stepper-tile-shadow": "none",
-  "--stepper-solid": "#1565c0",
-  "--stepper-solid-ink": "#ffffff",
-  "--stepper-solid-hover": "brightness(1.15)",
+  "--stepper-solid": "#c3bcbb",
+  "--stepper-solid-ink": "#1a1a1a",
+  "--stepper-solid-hover": "brightness(1.08)",
 } as CSSProperties;
 
 /**
- * Desktop: a blue line travels through the four steps (Book → Diagnose → Approve → Pickup).
+ * Desktop: a silver line travels through the four steps (Book → Diagnose → Approve → Pickup).
  * AnimatedBeam is Magic UI's component; with reduced motion the beams stay as the static
  * connection line.
  */
@@ -77,21 +52,21 @@ function ProcessBeam() {
   return (
     <div ref={containerRef} className="relative">
       <div className="grid grid-cols-4 gap-4 md:gap-8">
-        {STEPS.map((step, index) => {
-          const Icon = step.icon;
+        {PROCESS_STEPS.map((step, index) => {
+          const Icon = STEP_ICONS[index];
           return (
             <div key={step.n} className="flex min-w-0 flex-col items-center text-center">
-              <p className="label-mono text-accent-on-dark">Step {step.n}</p>
+              <p className="label-mono text-[#c3bcbb]">Step {step.n}</p>
               <div
                 ref={nodeRefs[index]}
-                className="relative z-10 mt-4 grid size-[72px] shrink-0 place-items-center border border-white/15 bg-surface-dark text-accent-on-dark md:size-20"
+                className="relative z-10 mt-4 grid size-[72px] shrink-0 place-items-center border border-[#c3bcbb]/25 bg-black text-[#c3bcbb] md:size-20"
               >
                 <Icon aria-hidden="true" className="size-7" strokeWidth={1.75} />
               </div>
-              <h3 className="mt-5 font-display text-[clamp(1.5rem,2.6vw,2.3rem)] uppercase leading-none tracking-[0.01em] text-white">
+              <h3 className="mt-5 font-display text-[clamp(1.4rem,2.4vw,2rem)] font-bold leading-none tracking-[-0.015em] text-white">
                 {step.title}
               </h3>
-              <p className="mt-3 max-w-[16rem] text-sm leading-relaxed text-white/75 md:text-[15px]">
+              <p className="mt-3 max-w-[16rem] text-sm leading-relaxed text-[#c3bcbb] md:text-[15px]">
                 {step.body}
               </p>
             </div>
@@ -108,13 +83,13 @@ function ProcessBeam() {
           toRef={nodeRefs[index + 1]}
           pathColor={BEAM_BASE}
           pathWidth={2}
-          pathOpacity={0.16}
+          pathOpacity={0.2}
           gradientStartColor={BEAM_START}
           gradientStopColor={BEAM_STOP}
-          duration={reduceMotion ? 0.001 : 2.4}
-          delay={reduceMotion ? 0 : index * 2}
+          duration={reduceMotion ? 0.001 : 3.2}
+          delay={reduceMotion ? 0 : index * 2.4}
           repeat={reduceMotion ? 0 : Infinity}
-          repeatDelay={reduceMotion ? 0 : 3.6}
+          repeatDelay={reduceMotion ? 0 : 4.2}
         />
       ))}
     </div>
@@ -122,7 +97,7 @@ function ProcessBeam() {
 }
 
 /**
- * EFFECT: "Animated Beam Flow" — Magic UI AnimatedBeam sends a blue line through the
+ * EFFECT: "Animated Beam Flow" — Magic UI AnimatedBeam sends a silver line through the
  * four steps on desktop. Mobile uses the React Bits Stepper to step through the same
  * four stages. Magic UI DotPattern is a fixed, very subtle texture behind the band
  * (no glow, no movement). BlurFade carries the section entrance.
@@ -132,7 +107,7 @@ export default function ProcessSection() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative scroll-mt-20 overflow-hidden border-t border-white/10 bg-dark py-20 text-white md:scroll-mt-24 md:py-28"
+      className="relative scroll-mt-20 overflow-hidden border-t border-[#c3bcbb]/10 bg-[#060606] py-20 text-white md:scroll-mt-24 md:py-28"
     >
       <DotPattern
         aria-hidden="true"
@@ -141,43 +116,40 @@ export default function ProcessSection() {
         cx={1}
         cy={1}
         cr={1}
-        className="text-white/[0.09] [mask-image:radial-gradient(ellipse_70%_65%_at_50%_45%,#000_10%,transparent_100%)]"
+        className="text-[#c3bcbb]/10 [mask-image:radial-gradient(ellipse_70%_65%_at_50%_45%,#000_10%,transparent_100%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-[1400px] px-5 md:px-10">
+      <div className="relative z-10 mx-auto max-w-[1200px] px-5 md:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-7">
             <BlurFade inView>
-              <p className="label-mono flex items-center gap-3 text-accent-on-dark">
-                <span aria-hidden="true" className="inline-block h-px w-7 bg-accent-on-dark" />
+              <p className="label-mono flex items-center gap-3 text-[#c3bcbb]">
+                <span aria-hidden="true" className="inline-block h-px w-7 bg-[#c3bcbb]" />
                 03 — The Process
               </p>
             </BlurFade>
             <BlurFade inView delay={0.06} offset={16}>
               <h2
                 id="process-heading"
-                className="mt-4 font-display text-[clamp(2.5rem,6vw,5.2rem)] uppercase leading-[0.9] tracking-[-0.004em] text-white"
+                className="mt-4 font-display text-[clamp(1.9rem,4vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.025em] text-white"
               >
                 From first call
                 <br />
-                to pickup.
+                <span className="text-[#c3bcbb]">to pickup.</span>
               </h2>
             </BlurFade>
           </div>
           <div className="lg:col-span-5">
             <BlurFade inView delay={0.12} offset={14}>
-              <p className="max-w-md text-base leading-relaxed text-white/80 md:text-lg">
+              <p className="max-w-md text-base leading-relaxed text-[#c3bcbb] md:text-lg">
                 Four simple steps. You know what is happening with your vehicle at each one, and
                 nothing moves forward without your say-so.
               </p>
             </BlurFade>
             <BlurFade inView delay={0.16} offset={14}>
-              <a
-                href="#quote"
-                className={cn(
-                  buttonVariants({ size: "lg" }),
-                  "group mt-6 hidden h-12 min-h-12 items-center gap-2 rounded-none bg-accent px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-accent-dark hover:text-white focus-visible:ring-2 focus-visible:ring-accent-on-dark lg:inline-flex",
-                )}
+              <Link
+                href="/quote"
+                className="group mt-6 hidden h-12 min-h-12 items-center gap-2 border border-[#c3bcbb]/70 bg-black px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8e8e8] transition-colors hover:bg-[#c3bcbb] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb] lg:inline-flex"
               >
                 Start with the quote form
                 <span
@@ -186,7 +158,7 @@ export default function ProcessSection() {
                 >
                   →
                 </span>
-              </a>
+              </Link>
             </BlurFade>
           </div>
         </div>
@@ -198,10 +170,10 @@ export default function ProcessSection() {
 
         {/* Mobile and tablet: React Bits Stepper */}
         <div className="mt-10 lg:hidden">
-          <div className="border border-white/12 bg-surface-dark p-3 sm:p-5">
+          <div className="border border-[#c3bcbb]/20 bg-black p-3 sm:p-5">
             <Stepper
               theme="dark"
-              accentColor="#1565c0"
+              accentColor="#c3bcbb"
               frame={false}
               radius={0}
               width="100%"
@@ -215,34 +187,31 @@ export default function ProcessSection() {
               style={stepperVars}
               completedContent={
                 <div className="pb-2">
-                  <p className="label-mono text-accent-on-dark">Ready when you are</p>
-                  <h3 className="mt-2 font-display text-[clamp(1.9rem,7.4vw,2.6rem)] uppercase leading-[0.95] text-white">
+                  <p className="label-mono text-[#c3bcbb]">Ready when you are</p>
+                  <h3 className="mt-2 font-display text-[clamp(1.7rem,6.4vw,2.3rem)] font-bold leading-[1.1] tracking-[-0.02em] text-white">
                     Start with a quote.
                   </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-white/80">
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#c3bcbb]">
                     Send the quote form, call the shop, or drop in during shop hours.
                   </p>
-                  <a
-                    href="#quote"
-                    className={cn(
-                      buttonVariants({ size: "lg" }),
-                      "mt-5 inline-flex h-12 min-h-12 items-center gap-2 rounded-none bg-accent px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-accent-dark hover:text-white focus-visible:ring-2 focus-visible:ring-accent-on-dark",
-                    )}
+                  <Link
+                    href="/quote"
+                    className="mt-5 inline-flex h-12 min-h-12 items-center gap-2 border border-[#c3bcbb]/70 bg-black px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8e8e8] transition-colors hover:bg-[#c3bcbb] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
                   >
                     Request a Quote
                     <span aria-hidden="true">→</span>
-                  </a>
+                  </Link>
                 </div>
               }
             >
-              {STEPS.map((step) => (
+              {PROCESS_STEPS.map((step) => (
                 <Step key={step.n} title={step.title}>
                   <div className="pb-2">
-                    <p className="label-mono text-accent-on-dark">Step {step.n}</p>
-                    <h3 className="mt-2 font-display text-[clamp(1.9rem,7.4vw,2.6rem)] uppercase leading-[0.95] text-white">
+                    <p className="label-mono text-[#c3bcbb]">Step {step.n}</p>
+                    <h3 className="mt-2 font-display text-[clamp(1.7rem,6.4vw,2.3rem)] font-bold leading-[1.1] tracking-[-0.02em] text-white">
                       {step.title}
                     </h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-white/80">{step.body}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-[#c3bcbb]">{step.body}</p>
                   </div>
                 </Step>
               ))}

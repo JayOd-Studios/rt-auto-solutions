@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Anton, Barlow, IBM_Plex_Mono } from "next/font/google";
+import { Barlow, IBM_Plex_Mono } from "next/font/google";
+import Providers from "@/components/site/Providers";
+import { BASE_PATH } from "@/lib/asset";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  OG_IMAGE,
+  OG_IMAGE_ALT,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
-
-const anton = Anton({
-  variable: "--font-anton",
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const barlow = Barlow({
   variable: "--font-barlow",
@@ -24,15 +26,13 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const SITE_URL = "https://jayod-studios.github.io/rt-auto-solutions/";
-const OG_IMAGE = `${SITE_URL}images/og-image.jpg`;
-const DESCRIPTION =
-  "RT Auto Solutions is an auto repair shop at 61 Baird Place, St. John's, NL. Fast, honest and affordable repair for all makes and models: diagnostics, auto repair, brakes, tires, inspections, air conditioning and preventative maintenance. Open Monday to Friday, 9 AM to 6 PM.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "RT Auto Solutions | Fast, Honest & Affordable Auto Repair in St. John's, NL",
-  description: DESCRIPTION,
+  title: {
+    default: DEFAULT_TITLE,
+    template: "%s | RT Auto Solutions",
+  },
+  description: DEFAULT_DESCRIPTION,
   applicationName: "RT Auto Solutions",
   keywords: [
     "auto repair St. John's",
@@ -53,32 +53,35 @@ export const metadata: Metadata = {
     locale: "en_CA",
     url: SITE_URL,
     siteName: "RT Auto Solutions",
-    title: "RT Auto Solutions | Fast, Honest & Affordable Auto Repair",
-    description:
-      "Diagnostics and repairs to routine maintenance for all makes and models in St. John's, NL. Fair, upfront pricing and every service explained clearly.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "A mechanic repairing a vehicle in the RT Auto Solutions workshop",
+        alt: OG_IMAGE_ALT,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RT Auto Solutions | Fast, Honest & Affordable Auto Repair",
-    description:
-      "Auto repair in St. John's, NL. Diagnostics, repairs, brakes, tires, inspections, A/C and maintenance for all makes and models.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: [OG_IMAGE],
   },
   icons: {
-    icon: [{ url: `${SITE_URL}favicon.svg`, type: "image/svg+xml" }],
+    icon: [
+      { url: `${BASE_PATH}/favicon-32.png`, sizes: "32x32", type: "image/png" },
+      { url: `${BASE_PATH}/favicon-192.png`, sizes: "192x192", type: "image/png" },
+      { url: `${BASE_PATH}/favicon-512.png`, sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: `${BASE_PATH}/apple-touch-icon.png`, sizes: "180x180", type: "image/png" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060606",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
@@ -88,9 +91,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en-CA"
       data-scroll-behavior="smooth"
-      className={`${anton.variable} ${barlow.variable} ${plexMono.variable}`}
+      className={`${barlow.variable} ${plexMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

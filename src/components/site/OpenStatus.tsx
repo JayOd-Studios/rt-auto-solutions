@@ -7,8 +7,7 @@ import { getOpenState, type OpenState } from "@/lib/hours";
 /**
  * "Hours Pulse": live open/closed pill. State is computed in America/St_Johns from
  * the real hours (Mon–Fri, 9:00–18:00) and refreshed every 30 seconds. Text always
- * says open or closed, so colour is never the only signal. Blue means open, muted
- * white means closed.
+ * says open or closed, so colour is never the only signal.
  */
 export default function OpenStatus({ className }: { className?: string }) {
   const [state, setState] = useState<OpenState | null>(null);
@@ -33,25 +32,25 @@ export default function OpenStatus({ className }: { className?: string }) {
       <span className="flex items-center gap-2.5">
         <span aria-hidden="true" className="relative flex size-3 shrink-0 items-center justify-center">
           {state?.open && (
-            <span className="absolute inline-flex size-3 animate-ping rounded-full bg-accent-on-dark opacity-50 motion-reduce:hidden" />
+            <span className="absolute inline-flex size-3 animate-ping rounded-full bg-[#c3bcbb] opacity-50 motion-reduce:hidden" />
           )}
           <span
             className={cn(
               "relative inline-flex size-2.5 rounded-full",
-              state === null ? "bg-muted-dark" : open ? "bg-accent-on-dark" : "bg-white/55",
+              state === null ? "bg-[#6b6b6b]" : open ? "bg-[#c3bcbb]" : "bg-[#6b6b6b]",
             )}
           />
         </span>
         <span
           className={cn(
             "font-mono text-xs font-semibold uppercase tracking-[0.16em]",
-            state === null ? "text-muted-dark" : open ? "text-accent-on-dark" : "text-white",
+            state === null ? "text-[#c3bcbb]" : open ? "text-white" : "text-[#e8e8e8]",
           )}
         >
           {state === null ? "Checking hours" : state.label}
         </span>
       </span>
-      <span className="text-sm leading-snug text-white/80 md:text-[15px]">
+      <span className="text-sm leading-snug text-[#c3bcbb] md:text-[15px]">
         {state === null ? "Mon–Fri · 9:00 AM – 6:00 PM" : state.detail}
       </span>
     </div>

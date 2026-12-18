@@ -1,71 +1,61 @@
-# RT Auto Solutions — Website
+# RT Auto Solutions
 
-Website for RT Auto Solutions, an auto repair shop at 61 Baird Place, St. John's, NL.
-Built by JayOd Studios.
+Multi-page website for RT Auto Solutions Inc., an auto repair shop at 61 Baird Place, St. John's, NL A1B 2A7.
 
-**Live site:** https://jayod-studios.github.io/rt-auto-solutions/
+Built with Next.js (App Router, static export) and deployed to GitHub Pages at
+`https://jayod-studios.github.io/rt-auto-solutions/`.
 
-## Stack
+## Pages
 
-- Next.js 16 (App Router, static export) and React 19
-- Tailwind CSS v4 and shadcn/ui (Base UI primitives)
-- Motion (Framer Motion) and GSAP ScrollTrigger
-- React Bits components: SplitText, ScrollVelocity, SpotlightCard, Stepper (process on mobile)
-- Magic UI components: BlurFade, BorderBeam, AnimatedBeam, TextReveal, DotPattern
-- Animate UI component: Accordion (Radix + Motion, services section)
+| Route | Purpose |
+| --- | --- |
+| `/` | Home: hero, services, why RT, process, call to action |
+| `/about` | About the shop, at-a-glance facts, promises |
+| `/services` | All seven services in an accordion, each linking to a preselected quote |
+| `/service-details` | One linkable section per service (`#diagnostics`, `#auto-repair`, `#maintenance`, `#brakes`, `#tires`, `#inspections`, `#air-conditioning`) |
+| `/project-details` | Recent work page built around services and the four-step process (real job photos to be added) |
+| `/quote` | Validated quote form that opens a mailto draft to inquiry@rt-autosolutions.ca; `?service=` preselects a service |
+| `/contact` | Address, phone, email, hours with today highlighted, map link, LocalBusiness JSON-LD |
+| `/terms` | Plain terms for quotes and repairs |
+| `/privacy` | Plain privacy page for the quote form and contact details |
+| `/404` | Branded 404 page (also used by `app/not-found.tsx` and `out/404.html`) |
 
-## Colour scheme
+## Colour scheme and type
 
-Exact tokens in `src/app/globals.css`:
+Matches the real logo: black, silver and white only. No blue, orange or yellow.
 
-- Background and surface: `#ffffff`
-- Default text: `#342c26`
-- Headings (light sections): `#1e88e5`
-- Accent: `#1565c0` (hover `#0d47a1`; on dark surfaces `#64b5f6` for small text)
-- Light section background: `#f9f7f6`
-- Dark sections: background `#060606`, text and headings `#ffffff`, surface `#252525`
+- Black `#000000` for the header and footer, `#060606` for dark sections
+- Silver `#c3bcbb` primary metallic, light silver `#e8e8e8`, mid grey `#6b6b6b` for secondary text and borders
+- White `#ffffff` light sections with near-black text `#1a1a1a`
+- Buttons are black with silver or white text and turn silver on hover
+- Headings use Barlow bold in sentence case; small labels use IBM Plex Mono
 
-## Local development
+## Assets
+
+- `public/assets/rt-auto-logo-on-black.png` — real logo, used in the header and footer on pure black
+- `public/assets/rt-auto-logo-transparent.png` — transparent logo, dark surfaces only (never on white)
+- `public/assets/hero-engine.jpg` — the owner's own photo, used as the home hero
+- `public/assets/og-image.jpg` — 1200×630 social image made from the hero photo
+- `public/favicon-32.png`, `favicon-192.png`, `favicon-512.png`, `apple-touch-icon.png` — generated from the logo mark
+
+## Development
 
 ```bash
 npm install
-npm run dev
-```
-
-Open http://localhost:3000. The `/rt-auto-solutions` base path is applied only in production builds.
-
-```bash
-npm run build   # static export to out/
+npm run dev      # local dev server (no basePath)
+npm run build    # static export to out/ with basePath /rt-auto-solutions
 npm run lint
 ```
 
-## Deployment
+`next.config.ts` sets `output: "export"`, `trailingSlash: true`, `images.unoptimized: true`
+and `basePath: "/rt-auto-solutions"` in production. `src/lib/asset.ts` adds the basePath to
+image sources and metadata icons. Pushing to `main` runs `.github/workflows/deploy.yml`,
+which builds and publishes `out/` to GitHub Pages.
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the static export and
-publishes `out/` to GitHub Pages. The site is served from the `/rt-auto-solutions` sub-path.
+## Content notes
 
-**One-time prerequisite:** GitHub Pages must be enabled for the repository with GitHub Actions
-as the source. Go to **Settings → Pages → Build and deployment → Source** and choose
-**GitHub Actions**. The workflow's built-in token can deploy to an existing Pages site but
-cannot create one. After Pages is enabled, re-run the workflow (or push to `main`).
-
-## Quote form
-
-The quote form has no backend. It validates the fields in the browser and opens the visitor's
-email app with a pre-filled message to inquiry@rt-autosolutions.ca.
-
-## Content rules
-
-Only confirmed business facts are used: name, address, email, phone, hours (Monday to Friday,
-9 AM to 6 PM, America/St_Johns) and the seven core services. No prices, statistics, reviews,
-ratings, certifications or awards are shown. Electrical work is listed as basic diagnostics only.
-
-## Photography
-
-Photos are from Pexels (free Pexels license), cropped, colour-graded and converted to WebP:
-
-- Hero / Open Graph: https://www.pexels.com/photo/7564863/
-- Engine bay: https://www.pexels.com/photo/4116224/
-- Hands on engine: https://www.pexels.com/photo/4315572/
-
-Swap these for photos of the real shop and team when they are available.
+Only confirmed facts are used: address, phone, email, hours (Mon–Fri 9 AM–6 PM), the seven
+services, and that electrical work is limited to basic electrical diagnostics. No ratings,
+prices, certifications or invented projects are shown. Items that still need owner
+confirmation (real job photos, payment and warranty terms, privacy retention details) are
+listed in the handover notes.

@@ -6,20 +6,18 @@
 
 @theme inline {
   --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-display: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 
-  /* RT Auto Solutions brand tokens */
+  /* RT Auto Solutions brand tokens: black, silver, white */
   --color-ink: var(--ink);
-  --color-heading: var(--heading);
-  --color-accent-dark: var(--accent-dark);
-  --color-accent-on-dark: var(--accent-on-dark);
-  --color-light: var(--light);
+  --color-black: var(--black);
   --color-dark: var(--dark);
-  --color-surface-dark: var(--dark-2);
+  --color-silver: var(--silver);
+  --color-silver-light: var(--silver-light);
+  --color-grey: var(--grey);
   --color-muted-light: var(--muted-light);
   --color-muted-dark: var(--muted-dark);
-  --color-danger: var(--danger);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -57,21 +55,18 @@
 }
 
 :root {
-  /* RT Auto Solutions colour scheme (exact values) */
-  --white: #ffffff;
-  --ink: #342c26;
-  --heading: #1e88e5;
-  --accent: #1565c0;
-  --accent-dark: #0d47a1;
-  --accent-on-dark: #64b5f6;
-  --light: #f9f7f6;
+  /* RT Auto Solutions colour scheme: black, silver, white (no blue, orange or yellow) */
+  --black: #000000;
   --dark: #060606;
-  --dark-2: #252525;
+  --ink: #1a1a1a;
+  --white: #ffffff;
+  --silver: #c3bcbb;
+  --silver-light: #e8e8e8;
+  --grey: #6b6b6b;
 
-  /* Accessible support shades derived from the palette */
-  --muted-light: #6b625c;
-  --muted-dark: #b8b8b8;
-  --danger: #b3261e;
+  /* Secondary text: mid grey on light, silver on dark */
+  --muted-light: #6b6b6b;
+  --muted-dark: #c3bcbb;
 
   /* shadcn/ui semantic tokens */
   --background: #ffffff;
@@ -80,26 +75,27 @@
   --card-foreground: var(--ink);
   --popover: #ffffff;
   --popover-foreground: var(--ink);
-  --primary: var(--accent);
+  --primary: var(--ink);
   --primary-foreground: #ffffff;
-  --secondary: var(--light);
+  --secondary: var(--silver-light);
   --secondary-foreground: var(--ink);
-  --muted: var(--light);
-  --muted-foreground: var(--muted-light);
-  --accent-foreground: #ffffff;
-  --destructive: var(--danger);
-  --border: rgba(52, 44, 38, 0.14);
-  --input: rgba(52, 44, 38, 0.22);
-  --ring: var(--accent);
+  --muted: var(--silver-light);
+  --muted-foreground: var(--grey);
+  --accent: var(--silver-light);
+  --accent-foreground: var(--ink);
+  --destructive: var(--ink);
+  --border: rgba(107, 107, 107, 0.3);
+  --input: var(--grey);
+  --ring: var(--grey);
   --radius: 0.125rem;
-  --sidebar: var(--dark);
+  --sidebar: var(--black);
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: var(--accent);
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: var(--dark-2);
+  --sidebar-primary: var(--silver);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--ink);
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(255, 255, 255, 0.12);
-  --sidebar-ring: var(--accent);
+  --sidebar-border: rgba(195, 188, 187, 0.2);
+  --sidebar-ring: var(--silver);
 }
 
 @layer base {
@@ -120,12 +116,12 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: #ffffff;
+    background: var(--silver);
+    color: var(--ink);
   }
 
   :focus-visible {
-    outline-color: var(--accent);
+    outline-color: var(--grey);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -161,8 +157,8 @@
 }
 
 /*
- * Magic UI TextReveal (Why us promise): Anton display type, white on the dark
- * band. The unrevealed words sit at low opacity; each word reaches #ffffff.
+ * Magic UI TextReveal (Why us promise): Barlow bold, white on the dark band.
+ * Unrevealed words sit at low silver opacity; each word reaches #ffffff.
  */
 .promise-reveal > div {
   height: 100vh;
@@ -171,19 +167,19 @@
 }
 
 .promise-reveal > div > span {
-  color: rgba(255, 255, 255, 0.42);
-  font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  font-size: clamp(1.85rem, 6vw, 4.3rem);
-  line-height: 0.98;
-  letter-spacing: 0.01em;
+  color: rgba(232, 232, 232, 0.32);
+  font-family: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: none;
+  font-size: clamp(1.6rem, 3.8vw, 3rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   padding-left: 0;
   padding-right: 0;
 }
 
 .promise-reveal > div > span > span {
-  margin-inline: 0.2em;
+  margin-inline: 0.16em;
 }
 
 .promise-reveal > div > span > span > span:last-child {
