@@ -43,7 +43,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center rounded-full font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8]/85 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
+                    className="inline-flex min-h-11 min-w-11 items-center rounded-full font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8]/85 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
                   >
                     {link.label}
                   </Link>
@@ -59,7 +59,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center rounded-full font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8]/85 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
+                    className="inline-flex min-h-11 min-w-11 items-center rounded-full font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8]/85 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
                   >
                     {link.label}
                   </Link>

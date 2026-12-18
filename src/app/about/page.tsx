@@ -109,7 +109,7 @@ export default function AboutPage() {
                                   {...(fact.external
                                     ? { target: "_blank", rel: "noopener noreferrer" }
                                     : {})}
-                                  className="break-words underline decoration-[#6b6b6b] decoration-1 underline-offset-4 transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b6b6b]"
+                                  className="inline-flex min-h-11 items-center break-words underline decoration-[#6b6b6b] decoration-1 underline-offset-4 transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b6b6b]"
                                 >
                                   {fact.value}
                                 </a>

@@ -87,7 +87,8 @@
   --border: rgba(107, 107, 107, 0.3);
   --input: var(--grey);
   --ring: var(--grey);
-  --radius: 0.125rem;
+  /* Base radius for Tailwind rounded-* utilities: rounded-2xl = 20px, rounded-3xl = 24.6px */
+  --radius: 0.7rem;
   --sidebar: var(--black);
   --sidebar-foreground: #ffffff;
   --sidebar-primary: var(--silver);
@@ -385,7 +386,8 @@
 }
 
 .promise-reveal > div > span {
-  color: rgba(232, 232, 232, 0.3);
+  /* 0.42 keeps unrevealed words at 3.4:1 on the dark band (large bold text needs 3:1) */
+  color: rgba(232, 232, 232, 0.42);
   font-family: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
   font-weight: 700;
   text-transform: none;
