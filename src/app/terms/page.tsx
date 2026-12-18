@@ -61,33 +61,32 @@ export default function TermsPage() {
         intro="Plain terms for how we handle quotes and repair work at RT Auto Solutions. If anything is unclear, ask us before work begins."
       />
 
-      <section className="bg-white py-16 text-[#1a1a1a] md:py-24">
+      <section className="section-light py-14 text-[#1a1a1a] md:py-20">
         <div className="mx-auto max-w-[1200px] px-5 md:px-8">
           <div className="max-w-3xl">
-            {SECTIONS.map((section, index) => (
-              <section
-                key={section.title}
-                className="border-t border-[#6b6b6b]/25 py-8 first:border-t-0 first:pt-0"
-              >
-                <div className="flex items-start gap-5">
-                  <span className="label-mono mt-1.5 shrink-0 text-[#6b6b6b]" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h2 className="font-display text-[clamp(1.35rem,2.2vw,1.7rem)] font-bold leading-[1.15] tracking-[-0.015em] text-[#1a1a1a]">
-                      {section.title}
-                    </h2>
-                    {section.body.map((paragraph) => (
-                      <p key={paragraph} className="mt-3 text-base leading-relaxed text-[#1a1a1a]">
-                        {paragraph}
-                      </p>
-                    ))}
+            <div className="flex flex-col gap-4">
+              {SECTIONS.map((section, index) => (
+                <section key={section.title} className="card-metal p-5 md:p-8">
+                  <div className="flex items-start gap-4 md:gap-5">
+                    <span className="pill-metal mt-0.5 shrink-0" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h2 className="font-display text-[clamp(1.35rem,2.2vw,1.7rem)] font-bold leading-[1.15] tracking-[-0.015em] text-[#1a1a1a]">
+                        {section.title}
+                      </h2>
+                      {section.body.map((paragraph) => (
+                        <p key={paragraph} className="mt-3 text-base leading-relaxed text-[#1a1a1a]">
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </section>
-            ))}
+                </section>
+              ))}
+            </div>
 
-            <div className="mt-6 border border-[#6b6b6b]/30 bg-white px-5 py-5 md:px-7">
+            <div className="card-metal mt-4 px-5 py-5 md:px-7">
               <p className="text-[15px] leading-relaxed text-[#1a1a1a]">
                 See also our{" "}
                 <Link

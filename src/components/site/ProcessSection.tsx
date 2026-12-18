@@ -13,7 +13,7 @@ import { PROCESS_STEPS } from "@/lib/content";
 const STEP_ICONS: LucideIcon[] = [CalendarCheck, Search, Check, Car];
 
 /** Silver beam colours for the dark band. */
-const BEAM_START = "#e8e8e8";
+const BEAM_START = "#f2f2f2";
 const BEAM_STOP = "#c3bcbb";
 const BEAM_BASE = "#c3bcbb";
 
@@ -25,7 +25,7 @@ const stepperVars = {
   "--stepper-well": "#060606",
   "--stepper-track": "rgba(195, 188, 187, 0.2)",
   "--stepper-hover-fill": "rgba(195, 188, 187, 0.08)",
-  "--stepper-tile": "#000000",
+  "--stepper-tile": "#0b0b0b",
   "--stepper-tile-edge": "rgba(195, 188, 187, 0.3)",
   "--stepper-tile-highlight": "rgba(255, 255, 255, 0.06)",
   "--stepper-tile-shadow": "none",
@@ -59,7 +59,7 @@ function ProcessBeam() {
               <p className="label-mono text-[#c3bcbb]">Step {step.n}</p>
               <div
                 ref={nodeRefs[index]}
-                className="relative z-10 mt-4 grid size-[72px] shrink-0 place-items-center border border-[#c3bcbb]/25 bg-black text-[#c3bcbb] md:size-20"
+                className="card-dark relative z-10 mt-4 grid size-[72px] shrink-0 place-items-center rounded-2xl text-[#c3bcbb] md:size-20"
               >
                 <Icon aria-hidden="true" className="size-7" strokeWidth={1.75} />
               </div>
@@ -107,7 +107,7 @@ export default function ProcessSection() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative scroll-mt-20 overflow-hidden border-t border-[#c3bcbb]/10 bg-[#060606] py-20 text-white md:scroll-mt-24 md:py-28"
+      className="section-dark relative mx-3 scroll-mt-20 overflow-hidden rounded-[2rem] py-16 text-white md:mx-6 md:scroll-mt-24 md:rounded-[2.5rem] md:py-24"
     >
       <DotPattern
         aria-hidden="true"
@@ -123,34 +123,28 @@ export default function ProcessSection() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-7">
             <BlurFade inView>
-              <p className="label-mono flex items-center gap-3 text-[#c3bcbb]">
-                <span aria-hidden="true" className="inline-block h-px w-7 bg-[#c3bcbb]" />
-                03 — The Process
-              </p>
+              <p className="pill-metal">03 — The Process</p>
             </BlurFade>
-            <BlurFade inView delay={0.06} offset={16}>
+            <BlurFade inView delay={0.06} offset={8}>
               <h2
                 id="process-heading"
-                className="mt-4 font-display text-[clamp(1.9rem,4vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.025em] text-white"
+                className="mt-5 font-display text-[clamp(1.9rem,4vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.025em] text-white"
               >
                 From first call
                 <br />
-                <span className="text-[#c3bcbb]">to pickup.</span>
+                <span className="text-metal">to pickup.</span>
               </h2>
             </BlurFade>
           </div>
           <div className="lg:col-span-5">
-            <BlurFade inView delay={0.12} offset={14}>
+            <BlurFade inView delay={0.1} offset={8}>
               <p className="max-w-md text-base leading-relaxed text-[#c3bcbb] md:text-lg">
                 Four simple steps. You know what is happening with your vehicle at each one, and
                 nothing moves forward without your say-so.
               </p>
             </BlurFade>
-            <BlurFade inView delay={0.16} offset={14}>
-              <Link
-                href="/quote"
-                className="group mt-6 hidden h-12 min-h-12 items-center gap-2 border border-[#c3bcbb]/70 bg-black px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8e8e8] transition-colors hover:bg-[#c3bcbb] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb] lg:inline-flex"
-              >
+            <BlurFade inView delay={0.14} offset={8}>
+              <Link href="/quote" className="btn-metal group mt-6 hidden lg:inline-flex">
                 Start with the quote form
                 <span
                   aria-hidden="true"
@@ -170,12 +164,12 @@ export default function ProcessSection() {
 
         {/* Mobile and tablet: React Bits Stepper */}
         <div className="mt-10 lg:hidden">
-          <div className="border border-[#c3bcbb]/20 bg-black p-3 sm:p-5">
+          <div className="card-dark p-3 sm:p-5">
             <Stepper
               theme="dark"
               accentColor="#c3bcbb"
               frame={false}
-              radius={0}
+              radius={20}
               width="100%"
               transition="slide"
               indicator="numbers"
@@ -194,10 +188,7 @@ export default function ProcessSection() {
                   <p className="mt-3 text-[15px] leading-relaxed text-[#c3bcbb]">
                     Send the quote form, call the shop, or drop in during shop hours.
                   </p>
-                  <Link
-                    href="/quote"
-                    className="mt-5 inline-flex h-12 min-h-12 items-center gap-2 border border-[#c3bcbb]/70 bg-black px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8e8e8] transition-colors hover:bg-[#c3bcbb] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
-                  >
+                  <Link href="/quote" className="btn-metal mt-5 h-11 min-h-11 px-5">
                     Request a Quote
                     <span aria-hidden="true">→</span>
                   </Link>

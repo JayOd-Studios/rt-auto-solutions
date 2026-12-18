@@ -44,3 +44,15 @@ export const PROCESS_STEPS = [
     body: "Pick up your vehicle and get back on the road with confidence. We explain what was done and answer your questions.",
   },
 ] as const;
+
+/** Gallery on Project Details: kinds of work, with honest captions (no fake jobs). */
+export const WORK_GALLERY = [
+  { photo: "brake-disc", label: "Brake inspection", note: "Wheels off, pads and rotors checked." },
+  { photo: "diagnostic-tool", label: "Diagnostics", note: "Testing to find the cause, not just the symptom." },
+  { photo: "tire-change", label: "Tire changeovers", note: "Seasonal swaps, rotation and pressure checks." },
+  { photo: "hands-engine", label: "Engine repairs", note: "Repairs explained before work starts." },
+  { photo: "service-maintenance", label: "Oil and filter changes", note: "Routine care that keeps small problems small." },
+  { photo: "brake-caliper", label: "Brake repairs", note: "Pads, rotors and brake feel." },
+  { photo: "battery", label: "Battery and charging checks", note: "Basic electrical diagnostics only." },
+  { photo: "car-lift", label: "Vehicle on the lift", note: "Inspections and under-vehicle checks." },
+] as const;

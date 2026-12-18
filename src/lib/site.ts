@@ -29,14 +29,13 @@ export const NAV_LINKS = [
 
 export const CONTACT_LINK = { label: "Contact", href: "/contact" } as const;
 
-/** "More info" dropdown links. */
+/** "More info" dropdown links. The 404 page stays as a route, not a nav link. */
 export const MORE_LINKS = [
   { label: "Service Details", href: "/service-details" },
   { label: "Project Details", href: "/project-details" },
   { label: "Quote Form", href: "/quote" },
   { label: "Terms", href: "/terms" },
   { label: "Privacy", href: "/privacy" },
-  { label: "404", href: "/404" },
 ] as const;
 
 export const FOOTER_EXPLORE = [...NAV_LINKS, CONTACT_LINK] as const;

@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/site";
-import { SERVICE_NAMES } from "@/lib/services";
+import { SERVICE_OPTIONS } from "@/lib/services";
 
 type FormValues = {
   name: string;
@@ -102,7 +102,7 @@ export function validateQuote(values: FormValues): FormErrors {
 
   if (make.length < 2) errors.make = "Enter the vehicle make, like Toyota.";
   if (model.length < 1) errors.model = "Enter the vehicle model, like Corolla.";
-  if (!service || !SERVICE_NAMES.includes(service))
+  if (!service || !SERVICE_OPTIONS.includes(service))
     errors.service = "Choose the service you need.";
 
   if (description.length < 10)
@@ -145,15 +145,15 @@ function launchMailto(href: string) {
 }
 
 const fieldClass =
-  "h-12 min-h-11 w-full rounded-none border border-[#6b6b6b] bg-black px-3.5 text-base text-white placeholder:text-[#9a9a9a] transition-colors focus-visible:border-[#c3bcbb] focus-visible:ring-2 focus-visible:ring-[#c3bcbb]/40 aria-invalid:border-white aria-invalid:ring-2 aria-invalid:ring-white/25";
+  "h-12 min-h-11 w-full rounded-2xl border border-[#6b6b6b] bg-[#0b0b0b] px-4 text-base text-white placeholder:text-[#9a9a9a] transition-colors focus-visible:border-[#c3bcbb] focus-visible:ring-2 focus-visible:ring-[#c3bcbb]/40 aria-invalid:border-white aria-invalid:ring-2 aria-invalid:ring-white/25";
 
 const labelClass = "label-mono block text-[#e8e8e8]";
 
 const primaryButtonClass =
-  "h-13 min-h-12 items-center gap-2.5 rounded-none border border-[#c3bcbb]/70 bg-black px-7 font-mono text-xs font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#c3bcbb] hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]";
+  "btn-metal h-13 min-h-12 px-7 text-xs tracking-[0.16em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]";
 
 const outlineButtonClass =
-  "h-12 min-h-12 items-center rounded-none border border-[#c3bcbb]/40 bg-black px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#e8e8e8] transition-colors hover:bg-[#c3bcbb] hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]";
+  "btn-metal-ghost h-12 min-h-12 px-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -169,14 +169,14 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 /**
- * EFFECT: "Beam Focus" — Magic UI BorderBeam traces the quote panel border (this panel
- * only) in silver; Motion swaps the form and the success panel with a short cross-fade.
+ * EFFECT: "Beam Focus" — Magic UI BorderBeam traces the rounded quote panel border
+ * in silver; Motion swaps the form and the success panel with a short cross-fade.
  * A service link like /quote?service=Brakes preselects that service in the form.
  */
 export default function QuoteForm() {
   const searchParams = useSearchParams();
   const requested = searchParams.get("service") ?? "";
-  const preselected = SERVICE_NAMES.includes(requested) ? requested : "";
+  const preselected = SERVICE_OPTIONS.includes(requested) ? requested : "";
 
   const [values, setValues] = useState<FormValues>(EMPTY_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -232,7 +232,7 @@ export default function QuoteForm() {
   };
 
   return (
-    <div className="relative overflow-hidden border border-[#c3bcbb]/20 bg-[#060606] p-5 text-white sm:p-7 md:p-9">
+    <div className="card-dark relative overflow-hidden rounded-[2rem] p-5 text-white sm:p-7 md:p-9">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 motion-reduce:hidden">
         <BorderBeam size={300} duration={12} colorFrom="#c3bcbb" colorTo="#ffffff" borderWidth={2} />
       </div>
@@ -241,12 +241,12 @@ export default function QuoteForm() {
         {status === "idle" ? (
           <motion.div
             key="quote-form"
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="flex items-start gap-3 border border-[#c3bcbb]/20 bg-black px-4 py-3.5">
+            <div className="flex items-start gap-3 rounded-2xl border border-[#c3bcbb]/20 bg-black/60 px-4 py-3.5">
               <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#c3bcbb]" />
               <p className="text-[14px] leading-relaxed text-[#e8e8e8] md:text-[15px]">
                 <strong className="font-semibold text-white">This form opens your email app.</strong>{" "}
@@ -382,16 +382,16 @@ export default function QuoteForm() {
                     aria-required="true"
                     aria-invalid={Boolean(errors.service)}
                     aria-describedby={errors.service ? "quote-service-error" : undefined}
-                    className="mt-2 h-12! min-h-11 w-full min-w-0 rounded-none! border-[#6b6b6b] bg-black px-3.5 text-base text-white data-placeholder:text-[#9a9a9a] focus-visible:border-[#c3bcbb] focus-visible:ring-2 focus-visible:ring-[#c3bcbb]/40 aria-invalid:border-white"
+                    className="mt-2 h-12! min-h-11 w-full min-w-0 rounded-2xl! border-[#6b6b6b] bg-[#0b0b0b] px-4 text-base text-white data-placeholder:text-[#9a9a9a] focus-visible:border-[#c3bcbb] focus-visible:ring-2 focus-visible:ring-[#c3bcbb]/40 aria-invalid:border-white"
                   >
                     <SelectValue placeholder="Select a service" />
                   </SelectTrigger>
-                  <SelectContent className="rounded-none border border-[#c3bcbb]/25 bg-black text-white">
-                    {SERVICE_NAMES.map((name) => (
+                  <SelectContent className="rounded-2xl border border-[#c3bcbb]/25 bg-[#0b0b0b] text-white">
+                    {SERVICE_OPTIONS.map((name) => (
                       <SelectItem
                         key={name}
                         value={name}
-                        className="min-h-11 rounded-none px-3 text-[15px] focus:bg-[#c3bcbb] focus:text-[#1a1a1a]"
+                        className="min-h-11 rounded-full px-4 text-[15px] focus:bg-[#c3bcbb] focus:text-[#1a1a1a]"
                       >
                         {name}
                       </SelectItem>
@@ -449,17 +449,17 @@ export default function QuoteForm() {
             key="quote-success"
             role="status"
             aria-live="polite"
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="py-2"
           >
-            <span className="grid size-14 place-items-center bg-[#c3bcbb] text-[#1a1a1a]">
+            <span className="grid size-14 place-items-center rounded-full bg-[linear-gradient(180deg,#f2f2f2_0%,#c3bcbb_55%,#8a8a8a_100%)] text-[#1a1a1a]">
               <CheckCircle2 aria-hidden="true" className="size-7" />
             </span>
-            <p className="label-mono mt-5 text-[#c3bcbb]">Step 1 of 2 done</p>
-            <h3 className="mt-2 font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
+            <p className="pill-metal mt-5">Step 1 of 2 done</p>
+            <h3 className="mt-3 font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
               Your email draft is ready.
             </h3>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[#e8e8e8]">
@@ -468,7 +468,7 @@ export default function QuoteForm() {
               the draft and press send. Your request is not sent until you do.
             </p>
 
-            <dl className="mt-7 grid gap-x-8 gap-y-4 border border-[#c3bcbb]/20 bg-black p-5 sm:grid-cols-2 md:p-6">
+            <dl className="mt-7 grid gap-x-8 gap-y-4 rounded-2xl border border-[#c3bcbb]/20 bg-black/60 p-5 sm:grid-cols-2 md:p-6">
               {(Object.keys(FIELD_IDS) as (keyof FormValues)[]).map((key) => (
                 <div key={key} className={key === "description" ? "sm:col-span-2" : undefined}>
                   <dt className="label-mono text-[#c3bcbb]">{FIELD_LABELS[key]}</dt>

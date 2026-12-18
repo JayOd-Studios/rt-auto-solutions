@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { useRef } from "react"
+import { useRef } from "react";
 import {
   AnimatePresence,
   motion,
@@ -9,9 +9,9 @@ import {
   type MotionProps,
   type UseInViewOptions,
   type Variants,
-} from "motion/react"
+} from "motion/react";
 
-type MarginType = UseInViewOptions["margin"]
+type MarginType = UseInViewOptions["margin"];
 
 interface BlurFadeProps extends MotionProps {
   children: React.ReactNode
@@ -32,17 +32,21 @@ interface BlurFadeProps extends MotionProps {
 const getFilter = (v: Variants[string]) =>
   typeof v === "function" ? undefined : v.filter
 
+/**
+ * Soft entrance: a short rise and fade with no heavy blur, so headings stay
+ * readable while they load. With reduced motion the final state renders at once.
+ */
 export function BlurFade({
   children,
   className,
   variant,
-  duration = 0.4,
+  duration = 0.5,
   delay = 0,
-  offset = 6,
+  offset = 8,
   direction = "down",
   inView = false,
   inViewMargin = "-50px",
-  blur = "6px",
+  blur = "0px",
   ...props
 }: BlurFadeProps) {
   const ref = useRef(null)
@@ -59,7 +63,7 @@ export function BlurFade({
     visible: {
       [direction === "left" || direction === "right" ? "x" : "y"]: 0,
       opacity: 1,
-      filter: `blur(0px)`,
+      filter: "blur(0px)",
     },
   }
   const combinedVariants = variant ?? defaultVariants

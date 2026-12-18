@@ -9,31 +9,28 @@ export default function Footer() {
     .join(", ");
 
   return (
-    <footer className="relative overflow-hidden bg-black text-[#e8e8e8]">
-      <div className="mx-auto max-w-[1200px] px-5 pt-14 md:px-8 md:pt-20">
+    <footer className="section-dark relative mt-6 overflow-hidden rounded-t-[2.5rem] text-[#e8e8e8] md:mt-8 md:rounded-t-[4rem]">
+      <div className="mx-auto max-w-[1200px] px-5 pb-8 pt-14 md:px-8 md:pt-20">
         <div className="grid gap-10 border-t border-[#c3bcbb]/15 pt-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
             <Link
               href="/"
               aria-label="RT Auto Solutions Inc. — home"
-              className="inline-flex min-h-11 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
+              className="inline-flex min-h-11 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
             >
               <Image
                 src={asset(SITE.logoOnBlack)}
                 alt="RT Auto Solutions Inc."
                 width={1401}
                 height={1110}
-                className="h-16 w-auto md:h-[72px]"
+                className="logo-glow h-16 w-auto rounded-2xl md:h-[72px]"
               />
             </Link>
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-[#c3bcbb]">
               Fast, honest and affordable auto repair in St. John&apos;s, Newfoundland.
               Diagnostics and repairs to routine maintenance for all makes and models.
             </p>
-            <Link
-              href="/quote"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 border border-[#c3bcbb]/50 px-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8e8e8] transition-colors hover:bg-[#c3bcbb] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
-            >
+            <Link href="/quote" className="btn-metal mt-6 h-11 min-h-11 px-5">
               Request a Quote
               <span aria-hidden="true">→</span>
             </Link>
@@ -46,7 +43,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8]/85 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
+                    className="inline-flex min-h-11 items-center rounded-full font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8]/85 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
                   >
                     {link.label}
                   </Link>
@@ -62,7 +59,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8]/85 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
+                    className="inline-flex min-h-11 items-center rounded-full font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8]/85 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
                   >
                     {link.label}
                   </Link>
@@ -80,14 +77,14 @@ export default function Footer() {
             </address>
             <a
               href={SITE.phoneHref}
-              className="mt-3 inline-flex min-h-11 items-center font-display text-xl font-semibold leading-none tracking-[-0.01em] text-[#c3bcbb] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
+              className="mt-3 inline-flex min-h-11 items-center rounded-full font-display text-xl font-semibold leading-none tracking-[-0.01em] text-[#c3bcbb] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
             >
               {SITE.phoneDisplay}
             </a>
             <p className="mt-1">
               <a
                 href={`mailto:${SITE.email}`}
-                className="inline-flex min-h-11 items-center break-all font-mono text-[13px] text-[#e8e8e8]/85 underline decoration-[#c3bcbb]/40 underline-offset-4 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
+                className="inline-flex min-h-11 items-center break-all rounded-full font-mono text-[13px] text-[#e8e8e8]/85 underline decoration-[#c3bcbb]/40 underline-offset-4 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
               >
                 {SITE.email}
               </a>

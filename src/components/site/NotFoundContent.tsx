@@ -9,24 +9,21 @@ import { SITE } from "@/lib/site";
  */
 export default function NotFoundContent() {
   return (
-    <section className="relative flex min-h-[82svh] items-center overflow-hidden bg-[#060606] pb-20 pt-28 text-white md:pt-36">
+    <section className="section-dark relative mx-3 my-6 flex min-h-[78svh] items-center overflow-hidden rounded-[2rem] pb-16 pt-28 text-white md:mx-6 md:my-8 md:rounded-[2.5rem] md:pt-36">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_75%_20%,rgba(195,188,187,0.1),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_78%_18%,rgba(195,188,187,0.16),transparent_70%)]"
       />
-      <div className="relative mx-auto w-full max-w-[1200px] px-5 md:px-8">
+      <div className="relative mx-auto w-full max-w-[1200px] px-5 md:px-10">
         <Image
           src={asset(SITE.logoTransparent)}
           alt=""
           width={1965}
           height={1569}
-          className="h-20 w-auto md:h-24"
+          className="logo-glow h-20 w-auto md:h-24"
         />
-        <p className="label-mono mt-8 flex items-center gap-3 text-[#c3bcbb]">
-          <span aria-hidden="true" className="inline-block h-px w-7 bg-[#c3bcbb]" />
-          404 — Page not found
-        </p>
-        <h1 className="mt-4 max-w-[18ch] font-display text-[clamp(2.1rem,4.8vw,3.6rem)] font-bold leading-[1.05] tracking-[-0.025em] text-white">
+        <p className="pill-metal mt-8">404 — Page not found</p>
+        <h1 className="mt-5 max-w-[18ch] font-display text-[clamp(2.1rem,4.8vw,3.6rem)] font-bold leading-[1.05] tracking-[-0.025em] text-white">
           We could not find that page.
         </h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-[#c3bcbb] md:text-lg">
@@ -35,17 +32,11 @@ export default function NotFoundContent() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link
-            href="/"
-            className="inline-flex h-12 min-h-12 items-center gap-2 border border-[#c3bcbb]/70 bg-black px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8e8e8] transition-colors hover:bg-[#c3bcbb] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
-          >
+          <Link href="/" className="btn-metal">
             Back to Home
             <span aria-hidden="true">→</span>
           </Link>
-          <Link
-            href="/contact"
-            className="inline-flex h-12 min-h-12 items-center gap-2 border border-[#c3bcbb]/35 bg-black px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c3bcbb] hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
-          >
+          <Link href="/contact" className="btn-metal-ghost">
             Contact us
           </Link>
         </div>
@@ -62,7 +53,7 @@ export default function NotFoundContent() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-11 items-center font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8] underline decoration-[#c3bcbb]/40 underline-offset-4 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
+                  className="inline-flex min-h-11 items-center rounded-full font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8] underline decoration-[#c3bcbb]/40 underline-offset-4 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
                 >
                   {link.label}
                 </Link>

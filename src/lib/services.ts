@@ -141,3 +141,26 @@ export const SERVICES: Service[] = [
 ];
 
 export const SERVICE_NAMES = SERVICES.map((service) => service.name);
+
+/** Basic electrical diagnostics is offered as its own quote option and work card. */
+export const ELECTRICAL_SERVICE = {
+  id: "electrical",
+  name: "Basic Electrical Diagnostics",
+  tag: "Starting · Charging · Battery · Lighting",
+  lead: "Basic electrical checks for starting, charging, battery and lighting concerns. Electrical work is limited to basic diagnostics only.",
+  covers: [
+    "Starting and charging concerns",
+    "Battery and lighting checks",
+    "Basic electrical diagnostics only",
+    "A plain answer on whether the job is something we can take on",
+  ],
+  signs: [
+    "The car will not start or is slow to crank",
+    "The battery light stays on",
+    "Lights flicker or dim",
+    "Something electrical is not working as it should",
+  ],
+} as const;
+
+/** Every option in the quote form's service dropdown. */
+export const SERVICE_OPTIONS = [...SERVICE_NAMES, ELECTRICAL_SERVICE.name];

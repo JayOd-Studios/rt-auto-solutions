@@ -1,8 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import PageHeader from "@/components/site/PageHeader";
+import ProcessSection from "@/components/site/ProcessSection";
+import ContactSection from "@/components/site/ContactSection";
 import CtaBand from "@/components/site/CtaBand";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { asset } from "@/lib/asset";
+import { PHOTOS } from "@/lib/photos";
 import { PROMISES } from "@/lib/content";
 import { SITE } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
@@ -21,6 +26,12 @@ const FACTS = [
   { icon: Clock, label: "Hours", value: "Mon–Fri · 9:00 AM – 6:00 PM · Sat–Sun closed" },
 ];
 
+const PHOTO_BAND = [
+  { key: "shop-lift", label: "The shop", tall: true },
+  { key: "hands-engine", label: "Under the hood" },
+  { key: "brake-disc", label: "Brakes and inspections" },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -30,18 +41,15 @@ export default function AboutPage() {
         intro="RT Auto Solutions is an auto repair shop on Baird Place in St. John's, Newfoundland. We work on all makes and models, and we believe good repair starts with a straight answer."
       />
 
-      <section className="bg-white py-16 text-[#1a1a1a] md:py-24">
+      <section className="section-light py-14 text-[#1a1a1a] md:py-20">
         <div className="mx-auto max-w-[1200px] px-5 md:px-8">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
               <BlurFade inView>
-                <p className="label-mono flex items-center gap-3 text-[#6b6b6b]">
-                  <span aria-hidden="true" className="inline-block h-px w-7 bg-[#6b6b6b]" />
-                  Our shop
-                </p>
+                <p className="pill-metal">Our shop</p>
               </BlurFade>
-              <BlurFade inView delay={0.06} offset={14}>
-                <h2 className="mt-4 max-w-[22ch] font-display text-[clamp(1.8rem,3.4vw,2.7rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#1a1a1a]">
+              <BlurFade inView delay={0.06} offset={8}>
+                <h2 className="mt-5 max-w-[22ch] font-display text-[clamp(1.8rem,3.4vw,2.7rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#1a1a1a]">
                   Fast, honest and affordable auto repair.
                 </h2>
               </BlurFade>
@@ -67,35 +75,31 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Link
-                  href="/services"
-                  className="inline-flex h-12 min-h-12 items-center gap-2 border border-[#1a1a1a] bg-[#1a1a1a] px-6 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#c3bcbb] hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b6b6b]"
-                >
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/services" className="btn-metal">
                   View Services
                   <span aria-hidden="true">→</span>
                 </Link>
-                <Link
-                  href="/quote"
-                  className="inline-flex h-12 min-h-12 items-center gap-2 border border-[#1a1a1a]/30 bg-white px-6 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1a1a1a] transition-colors hover:bg-[#1a1a1a] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b6b6b]"
-                >
+                <Link href="/quote" className="btn-metal-ghost">
                   Request a Quote
                 </Link>
               </div>
             </div>
 
             <div className="lg:col-span-5">
-              <BlurFade inView delay={0.1} offset={16}>
-                <div className="border border-[#6b6b6b]/35 border-t-4 border-t-[#1a1a1a] bg-white px-5 py-6 md:px-7 md:py-7">
+              <BlurFade inView delay={0.08} offset={10}>
+                <div className="card-metal px-5 py-6 md:px-7 md:py-7">
                   <h2 className="font-display text-2xl font-bold leading-none tracking-[-0.02em] text-[#1a1a1a]">
                     At a glance
                   </h2>
-                  <dl className="mt-5 divide-y divide-[#6b6b6b]/25 border-t border-[#6b6b6b]/25">
+                  <dl className="mt-5 divide-y divide-[#6b6b6b]/20 border-t border-[#6b6b6b]/20">
                     {FACTS.map((fact) => {
                       const Icon = fact.icon;
                       return (
                         <div key={fact.label} className="flex items-start gap-3.5 py-4">
-                          <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#6b6b6b]" />
+                          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#1a1a1a] text-white">
+                            <Icon aria-hidden="true" className="size-4" />
+                          </span>
                           <div className="min-w-0">
                             <dt className="label-mono text-[#6b6b6b]">{fact.label}</dt>
                             <dd className="mt-1 text-[15px] leading-relaxed text-[#1a1a1a]">
@@ -123,29 +127,63 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-16 border-t border-[#6b6b6b]/25 pt-10 md:mt-20">
+          {/* Photo band */}
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:mt-20">
+            {PHOTO_BAND.map((item, index) => {
+              const photo = PHOTOS[item.key];
+              return (
+                <BlurFade
+                  key={item.key}
+                  inView
+                  delay={0.05 * index}
+                  offset={10}
+                  className={item.tall ? "sm:row-span-2" : undefined}
+                >
+                  <div
+                    className={`photo-frame w-full ${
+                      item.tall ? "aspect-[4/3] sm:aspect-[4/5] lg:aspect-[3/4]" : "aspect-[4/3]"
+                    }`}
+                  >
+                    <Image
+                      src={asset(photo.src)}
+                      alt={photo.alt}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,6,6,0)_55%,rgba(6,6,6,0.85)_100%)]"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                      <p className="pill-metal">{item.label}</p>
+                    </div>
+                  </div>
+                </BlurFade>
+              );
+            })}
+          </div>
+
+          <div className="mt-14 md:mt-20">
             <BlurFade inView>
-              <p className="label-mono flex items-center gap-3 text-[#6b6b6b]">
-                <span aria-hidden="true" className="inline-block h-px w-7 bg-[#6b6b6b]" />
-                What we promise
-              </p>
+              <p className="pill-metal">What we promise</p>
             </BlurFade>
-            <ol className="mt-7 grid gap-x-10 gap-y-8 md:grid-cols-2">
+            <ol className="mt-7 grid gap-4 sm:grid-cols-2">
               {PROMISES.map((promise, index) => (
-                <li key={promise.title} className="border-t border-[#6b6b6b]/25 pt-6">
-                  <div className="flex items-start gap-5">
-                    <span className="label-mono mt-1.5 shrink-0 text-[#6b6b6b]" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-[clamp(1.3rem,2.2vw,1.7rem)] font-bold leading-[1.15] tracking-[-0.015em] text-[#1a1a1a]">
+                <li key={promise.title}>
+                  <BlurFade inView delay={0.04 * (index % 2)} offset={10} className="h-full">
+                    <div className="card-metal flex h-full flex-col p-5 md:p-6">
+                      <span className="label-mono text-[#6b6b6b]" aria-hidden="true">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-3 font-display text-[clamp(1.3rem,2.2vw,1.7rem)] font-bold leading-[1.15] tracking-[-0.015em] text-[#1a1a1a]">
                         {promise.title}
                       </h3>
-                      <p className="mt-2.5 max-w-xl text-[15px] leading-relaxed text-[#6b6b6b] md:text-base">
+                      <p className="mt-2.5 text-[15px] leading-relaxed text-[#6b6b6b] md:text-base">
                         {promise.body}
                       </p>
                     </div>
-                  </div>
+                  </BlurFade>
                 </li>
               ))}
             </ol>
@@ -153,6 +191,8 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <ProcessSection />
+      <ContactSection />
       <CtaBand />
     </>
   );
