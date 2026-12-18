@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 import { getStJohnsParts } from "@/lib/hours";
 import { HOURS } from "@/lib/site";
 
@@ -73,9 +74,12 @@ export default function HoursTable() {
                       {day.name}
                     </span>
                     {isToday && (
-                      <span className="label-mono border border-ink/70 px-1.5 py-1 text-[10px] leading-none text-ink">
+                      <Badge
+                        variant="outline"
+                        className="h-auto rounded-none border-ink/70 bg-transparent px-1.5 py-1 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-ink"
+                      >
                         Today
-                      </span>
+                      </Badge>
                     )}
                   </span>
                 </th>

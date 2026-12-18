@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import Magnet from "@/components/Magnet";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { BorderBeam } from "@/components/ui/border-beam";
+import { Separator } from "@/components/ui/separator";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -345,10 +346,12 @@ export default function QuoteSection({
                         </p>
                       </div>
 
+                      <Separator className="mt-5 bg-bone/12" />
+
                       <form
                         onSubmit={handleSubmit}
                         noValidate
-                        className="mt-7 grid gap-x-5 gap-y-5 md:grid-cols-6"
+                        className="mt-6 grid gap-x-5 gap-y-5 md:grid-cols-6"
                         aria-label="Request a quote"
                       >
                         <div className="md:col-span-3">
