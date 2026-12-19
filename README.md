@@ -49,11 +49,11 @@ Photos must not show readable plates, customer names or third-party logos. No sm
 
 ## Assets
 
-- `public/assets/rt-auto-logo-on-black.png` — real logo; sits in the graphite header and footer with `mix-blend-screen` so no black box shows
-- `public/assets/rt-auto-logo-transparent.png` — transparent logo (dark surfaces only)
+- `public/assets/rt-auto-logo-on-black.png` — enhanced logo (the only raster logo used in the header, footer and structured data); sits in the graphite header and footer with `mix-blend-screen` so no black box shows
+- `public/assets/rt-auto-logo-transparent.png` — enhanced transparent logo (kept in the repo for dark surfaces; not currently placed on a page)
 - `public/assets/hero-engine.jpg` — the owner's own photo, home hero
 - `public/assets/og-image.jpg` — 1200×630 social image made from the hero photo
-- `public/favicon-32.png`, `favicon-192.png`, `favicon-512.png`, `apple-touch-icon.png` — generated from the logo mark
+- `public/favicon-32.png`, `favicon-192.png`, `favicon-512.png`, `apple-touch-icon.png` — generated from the enhanced logo `public/assets/rt-auto-logo-on-black.png` (car and wrench mark on black). The original WhatsApp JPEG is not used anywhere in the repo
 - `public/photos/*.jpg` — stock photos from Pexels. Only the eight files in `src/lib/photos.ts` are used by the site
 
 ## Photo credits
