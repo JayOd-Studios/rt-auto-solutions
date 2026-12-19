@@ -25,13 +25,14 @@ Built with Next.js (App Router, static export) and deployed to GitHub Pages at
 Black, silver and white only, matching the logo. No blue, orange, yellow, purple or rainbow.
 
 - Silver metal gradient for headline accents and pills: `#f2f2f2` → `#c3bcbb` → `#8a8a8a`
-- Dark sections: black to charcoal gradient with a soft radial silver glow, set in rounded panels
+- Dark sections: black to charcoal gradient with a soft radial silver glow, set in panels with 8px corners
 - Light sections: white to `#f0efee`
-- Buttons: black-charcoal gradient with a silver border; hover turns silver gradient with black text
-- Cards: gradient surface with a 1px silver gradient border, 16–24px radius and soft shadows
-- Pills for buttons, badges and labels; rounded photo frames with hover zoom
+- Buttons: black-charcoal gradient with a silver border, 6px corners; hover turns silver gradient with black text
+- Cards and panels: gradient surface with a 1px silver gradient border, 8px corners maximum and soft shadows
+- Small corners only: buttons and inputs 6px, cards and photo frames 8px, badges and service labels 4px. No pill shapes. Hero, page headers and footer have straight edges
+- Photo frames with gentle hover zoom
 - Hero: owner photo with a black gradient overlay that fades into the next section, slow Ken Burns zoom and gentle parallax, silver gradient headline word by word, logo glow, floating glass cards (open/closed, hours, tap to call), scroll cue and service pills that animate in
-- Calm motion only: silver scroll progress bar, a slow service marquee of gradient pill badges, an animated beam on the process steps. All motion turns off with `prefers-reduced-motion`
+- Calm motion only: silver scroll progress bar, a slow service marquee of gradient badges, an animated beam on the process steps. All motion turns off with `prefers-reduced-motion`
 - Design tokens and component classes live in `src/app/globals.css` (`@layer components`): `.text-metal`, `.btn-metal`, `.btn-metal-ghost`, `.btn-metal-active`, `.card-metal`, `.card-dark`, `.glass-card`, `.pill-metal`, `.pill-outline`, `.section-dark`, `.section-light`, `.photo-frame`, `.logo-glow`, `.kenburns`
 
 ## Assets

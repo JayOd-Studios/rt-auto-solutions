@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { BlurFade } from "@/components/ui/blur-fade";
 
 /**
- * Rounded dark gradient page banner used at the top of every inner page. It sits
+ * Dark gradient page banner used at the top of every inner page. It sits
  * behind the fixed black header, so the logo and navigation stay readable.
  */
 export default function PageHeader({
@@ -17,7 +17,7 @@ export default function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="section-dark relative overflow-hidden rounded-b-[2rem] pb-14 pt-28 text-white md:rounded-b-[3rem] md:pb-20 md:pt-36">
+    <section className="section-dark relative overflow-hidden pb-14 pt-28 text-white md:pb-20 md:pt-36">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_75%_at_85%_0%,rgba(195,188,187,0.16),transparent_70%)]"

@@ -69,7 +69,7 @@ export default function QuotePage() {
                   href={SITE.phoneHref}
                   className="card-metal group flex min-h-11 items-start gap-3.5 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b6b6b]"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1a1a1a] text-white">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-md bg-[#1a1a1a] text-white">
                     <Phone aria-hidden="true" className="size-4" />
                   </span>
                   <span>
@@ -83,7 +83,7 @@ export default function QuotePage() {
                   href={`mailto:${SITE.email}`}
                   className="card-metal group flex min-h-11 items-start gap-3.5 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b6b6b]"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1a1a1a] text-white">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-md bg-[#1a1a1a] text-white">
                     <Mail aria-hidden="true" className="size-4" />
                   </span>
                   <span className="min-w-0">
@@ -94,7 +94,7 @@ export default function QuotePage() {
                   </span>
                 </a>
                 <div className="card-metal flex items-start gap-3.5 p-4">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1a1a1a] text-white">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-md bg-[#1a1a1a] text-white">
                     <Clock aria-hidden="true" className="size-4" />
                   </span>
                   <div>
@@ -112,7 +112,7 @@ export default function QuotePage() {
                   rel="noopener noreferrer"
                   className="card-metal group flex min-h-11 items-start gap-3.5 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b6b6b]"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#1a1a1a] text-white">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-md bg-[#1a1a1a] text-white">
                     <MapPin aria-hidden="true" className="size-4" />
                   </span>
                   <span>

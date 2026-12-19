@@ -97,7 +97,7 @@ export default function AboutPage() {
                       const Icon = fact.icon;
                       return (
                         <div key={fact.label} className="flex items-start gap-3.5 py-4">
-                          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#1a1a1a] text-white">
+                          <span className="grid size-9 shrink-0 place-items-center rounded-md bg-[#1a1a1a] text-white">
                             <Icon aria-hidden="true" className="size-4" />
                           </span>
                           <div className="min-w-0">

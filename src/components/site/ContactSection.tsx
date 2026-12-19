@@ -123,7 +123,7 @@ export default function ContactSection() {
                 </p>
                 <a
                   href={SITE.phoneHref}
-                  className="mt-3 inline-flex min-h-11 items-center rounded-full font-display text-[1.45rem] font-bold leading-none tracking-[-0.02em] text-[#1a1a1a] underline decoration-transparent decoration-2 underline-offset-8 transition-colors hover:text-[#6b6b6b] hover:decoration-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
+                  className="mt-3 inline-flex min-h-11 items-center font-display text-[1.45rem] font-bold leading-none tracking-[-0.02em] text-[#1a1a1a] underline decoration-transparent decoration-2 underline-offset-8 transition-colors hover:text-[#6b6b6b] hover:decoration-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
                 >
                   {SITE.phoneDisplay}
                 </a>
@@ -139,7 +139,7 @@ export default function ContactSection() {
                 </p>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="mt-3 inline-flex min-h-11 flex-wrap items-center break-all rounded-full font-mono text-base font-medium text-[#1a1a1a] underline decoration-[#6b6b6b] decoration-2 underline-offset-[6px] transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b] md:text-lg"
+                  className="mt-3 inline-flex min-h-11 flex-wrap items-center break-all font-mono text-base font-medium text-[#1a1a1a] underline decoration-[#6b6b6b] decoration-2 underline-offset-[6px] transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b] md:text-lg"
                 >
                   {SITE.email}
                 </a>

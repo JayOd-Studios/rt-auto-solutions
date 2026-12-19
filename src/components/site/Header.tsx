@@ -34,12 +34,12 @@ function useRoutePath() {
 }
 
 const navLinkClass =
-  "relative inline-flex min-h-11 items-center rounded-full px-1 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#e8e8e8]/75 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]";
+  "relative inline-flex min-h-11 items-center px-1 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#e8e8e8]/75 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]";
 
 /**
  * EFFECT: "Header Shrink" — Motion animates the fixed black gradient header height
  * as the page scrolls (88→64 desktop, 68→56 mobile). The logo sits on pure black,
- * so its background blends in. The "More info" dropdown is a rounded dark panel.
+ * so its background blends in. The "More info" dropdown is a dark panel with small corners.
  */
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -98,7 +98,7 @@ export default function Header() {
         <span
           aria-hidden="true"
           className={cn(
-            "absolute inset-x-0 bottom-2 h-px origin-left rounded-full bg-[linear-gradient(90deg,#f2f2f2,#c3bcbb,#8a8a8a)] transition-transform duration-300",
+            "absolute inset-x-0 bottom-2 h-px origin-left bg-[linear-gradient(90deg,#f2f2f2,#c3bcbb,#8a8a8a)] transition-transform duration-300",
             active ? "scale-x-100" : "scale-x-0",
           )}
         />
@@ -117,7 +117,7 @@ export default function Header() {
         <Link
           href="/"
           aria-label="RT Auto Solutions Inc. — home"
-          className="flex min-h-11 shrink-0 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
+          className="flex min-h-11 shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
         >
           <Image
             src={asset(SITE.logoOnBlack)}
@@ -150,7 +150,7 @@ export default function Header() {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute inset-x-0 bottom-2 h-px origin-left rounded-full bg-[linear-gradient(90deg,#f2f2f2,#c3bcbb,#8a8a8a)] transition-transform duration-300",
+                  "absolute inset-x-0 bottom-2 h-px origin-left bg-[linear-gradient(90deg,#f2f2f2,#c3bcbb,#8a8a8a)] transition-transform duration-300",
                   moreActive ? "scale-x-100" : "scale-x-0",
                 )}
               />
@@ -164,7 +164,7 @@ export default function Header() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -6, scale: 0.98 }}
                   transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute left-0 top-full z-50 mt-2 w-64 rounded-2xl border border-[#c3bcbb]/25 bg-[linear-gradient(180deg,#161616_0%,#070707_100%)] p-2 shadow-[0_28px_56px_-16px_rgba(0,0,0,0.9)]"
+                  className="absolute left-0 top-full z-50 mt-2 w-64 rounded-[8px] border border-[#c3bcbb]/25 bg-[linear-gradient(180deg,#161616_0%,#070707_100%)] p-2 shadow-[0_28px_56px_-16px_rgba(0,0,0,0.9)]"
                 >
                   <ul aria-label="More info" className="flex flex-col gap-0.5">
                     {MORE_LINKS.map((link) => {
@@ -176,7 +176,7 @@ export default function Header() {
                             onClick={() => setMorePath(null)}
                             aria-current={active ? "page" : undefined}
                             className={cn(
-                              "flex min-h-11 items-center rounded-full px-4 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c3bcbb]",
+                              "flex min-h-11 items-center rounded-md px-4 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c3bcbb]",
                               active
                                 ? "bg-[linear-gradient(180deg,#f2f2f2_0%,#c3bcbb_55%,#8a8a8a_100%)] text-[#1a1a1a]"
                                 : "text-[#e8e8e8]/85 hover:bg-[#c3bcbb]/15 hover:text-white",
@@ -199,7 +199,7 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <a
             href={SITE.phoneHref}
-            className="hidden min-h-11 items-center gap-2 rounded-full px-2 font-mono text-[12px] font-medium tracking-[0.03em] text-[#e8e8e8] transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb] xl:inline-flex"
+            className="hidden min-h-11 items-center gap-2 px-2 font-mono text-[12px] font-medium tracking-[0.03em] text-[#e8e8e8] transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb] xl:inline-flex"
           >
             <Phone aria-hidden="true" className="size-3.5 text-[#c3bcbb]" />
             {SITE.phoneDisplay}
@@ -219,7 +219,7 @@ export default function Header() {
           <a
             href={SITE.phoneHref}
             aria-label={`Call RT Auto Solutions at ${SITE.phoneDisplay}`}
-            className="grid size-11 place-items-center rounded-full border border-[#c3bcbb]/30 text-[#e8e8e8] transition-colors hover:border-[#c3bcbb] hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb] xl:hidden"
+            className="grid size-11 place-items-center rounded-md border border-[#c3bcbb]/30 text-[#e8e8e8] transition-colors hover:border-[#c3bcbb] hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb] xl:hidden"
           >
             <Phone aria-hidden="true" className="size-4" />
           </a>
@@ -230,7 +230,7 @@ export default function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="grid size-11 place-items-center rounded-full border border-[#c3bcbb]/30 text-[#e8e8e8] transition-colors hover:border-[#c3bcbb] hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb] lg:hidden"
+            className="grid size-11 place-items-center rounded-md border border-[#c3bcbb]/30 text-[#e8e8e8] transition-colors hover:border-[#c3bcbb] hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb] lg:hidden"
           >
             {menuOpen ? (
               <X aria-hidden="true" className="size-5" />
@@ -250,7 +250,7 @@ export default function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-0 top-full max-h-[calc(100svh-56px)] overflow-y-auto rounded-b-3xl border-t border-[#c3bcbb]/15 bg-[linear-gradient(180deg,#111111_0%,#050505_100%)] shadow-[0_28px_56px_-12px_rgba(0,0,0,0.85)] lg:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100svh-56px)] overflow-y-auto border-t border-[#c3bcbb]/15 bg-[linear-gradient(180deg,#111111_0%,#050505_100%)] shadow-[0_28px_56px_-12px_rgba(0,0,0,0.85)] lg:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col px-5 pb-6 pt-2 md:px-8">
               {[...NAV_LINKS, CONTACT_LINK].map((link, index) => {
@@ -283,7 +283,7 @@ export default function Header() {
                       onClick={() => setMenuPath(null)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex min-h-[48px] items-center rounded-full border px-4 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]",
+                        "flex min-h-[48px] items-center rounded-md border px-4 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]",
                         active
                           ? "border-transparent bg-[linear-gradient(180deg,#f2f2f2_0%,#c3bcbb_55%,#8a8a8a_100%)] text-[#1a1a1a]"
                           : "border-[#c3bcbb]/25 text-[#e8e8e8] hover:border-[#c3bcbb] hover:text-[#c3bcbb]",

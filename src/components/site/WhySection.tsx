@@ -21,7 +21,7 @@ export default function WhySection() {
     <section
       id="why-us"
       aria-labelledby="why-heading"
-      className="section-dark relative mx-3 scroll-mt-20 overflow-hidden rounded-[2rem] py-16 text-white md:mx-6 md:scroll-mt-24 md:rounded-[2.5rem] md:py-24"
+      className="section-dark relative mx-3 scroll-mt-20 overflow-hidden rounded-[8px] py-16 text-white md:mx-6 md:scroll-mt-24 md:py-24"
     >
       <div
         aria-hidden="true"

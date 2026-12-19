@@ -20,7 +20,7 @@ export default function Providers({ children }: { children: ReactNode }) {
 
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:bg-[#c3bcbb] focus:px-5 focus:py-3 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-[0.14em] focus:text-[#1a1a1a]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-[#c3bcbb] focus:px-5 focus:py-3 focus:font-mono focus:text-xs focus:font-bold focus:uppercase focus:tracking-[0.14em] focus:text-[#1a1a1a]"
       >
         Skip to main content
       </a>
@@ -41,10 +41,10 @@ export default function Providers({ children }: { children: ReactNode }) {
         toastOptions={{
           classNames: {
             toast:
-              "cn-toast !rounded-2xl !border !border-[#c3bcbb]/30 !bg-[#0b0b0b] !text-white !shadow-2xl",
+              "cn-toast !rounded-[8px] !border !border-[#c3bcbb]/30 !bg-[#0b0b0b] !text-white !shadow-2xl",
             description: "!text-[#c3bcbb]",
-            actionButton: "!rounded-full !bg-[#c3bcbb] !text-[#1a1a1a]",
-            cancelButton: "!rounded-full !bg-black !text-white",
+            actionButton: "!rounded-md !bg-[#c3bcbb] !text-[#1a1a1a]",
+            cancelButton: "!rounded-md !bg-black !text-white",
           },
         }}
       />

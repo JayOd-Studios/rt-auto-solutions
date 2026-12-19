@@ -9,7 +9,7 @@ import { SITE } from "@/lib/site";
  */
 export default function NotFoundContent() {
   return (
-    <section className="section-dark relative mx-3 my-6 flex min-h-[78svh] items-center overflow-hidden rounded-[2rem] pb-16 pt-28 text-white md:mx-6 md:my-8 md:rounded-[2.5rem] md:pt-36">
+    <section className="section-dark relative mx-3 my-6 flex min-h-[78svh] items-center overflow-hidden rounded-[8px] pb-16 pt-28 text-white md:mx-6 md:my-8 md:pt-36">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_78%_18%,rgba(195,188,187,0.16),transparent_70%)]"
@@ -53,7 +53,7 @@ export default function NotFoundContent() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-11 items-center rounded-full font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8] underline decoration-[#c3bcbb]/40 underline-offset-4 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
+                  className="inline-flex min-h-11 items-center font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8] underline decoration-[#c3bcbb]/40 underline-offset-4 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
                 >
                   {link.label}
                 </Link>

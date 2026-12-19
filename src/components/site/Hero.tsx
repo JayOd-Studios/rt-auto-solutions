@@ -55,7 +55,7 @@ export default function Hero() {
       id="top"
       ref={sectionRef}
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[92svh] flex-col overflow-hidden rounded-b-[2.5rem] bg-[#060606] text-white md:rounded-b-[4rem]"
+      className="relative isolate flex min-h-[92svh] flex-col overflow-hidden bg-[#060606] text-white"
     >
       <div ref={bgRef} aria-hidden="true" className="absolute inset-0 -z-20 will-change-transform">
         <div className="kenburns absolute inset-0">
@@ -186,9 +186,9 @@ export default function Hero() {
 
             <a
               href="#services"
-              className="mt-8 inline-flex min-h-11 items-center gap-2.5 rounded-full font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#c3bcbb] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
+              className="mt-8 inline-flex min-h-11 items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#c3bcbb] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
             >
-              <span className="grid size-9 place-items-center rounded-full border border-[#c3bcbb]/40">
+              <span className="grid size-9 place-items-center rounded-md border border-[#c3bcbb]/40">
                 <motion.span
                   aria-hidden="true"
                   animate={reduceMotion ? undefined : { y: [0, 4, 0] }}
@@ -202,7 +202,7 @@ export default function Hero() {
             </a>
           </div>
 
-          {/* Floating rounded glass cards over the photo (desktop) */}
+          {/* Floating glass cards over the photo (desktop) */}
           <div className="hidden lg:col-span-4 lg:flex lg:flex-col lg:gap-3">
             <div className="glass-card p-5">
               <OpenStatus />
@@ -225,7 +225,7 @@ export default function Hero() {
                 <p className="label-mono text-[#c3bcbb]">Tap to call</p>
                 <a
                   href={SITE.phoneHref}
-                  className="mt-1 inline-flex min-h-11 items-center whitespace-nowrap rounded-full font-display text-[1.35rem] font-semibold leading-none tracking-[-0.01em] text-white transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
+                  className="mt-1 inline-flex min-h-11 items-center whitespace-nowrap font-display text-[1.35rem] font-semibold leading-none tracking-[-0.01em] text-white transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
                 >
                   {SITE.phoneDisplay}
                 </a>
@@ -261,7 +261,7 @@ export default function Hero() {
                 href={SITE.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 inline-flex min-h-11 items-center rounded-full font-mono text-[13px] font-medium leading-snug tracking-[0.01em] text-white underline decoration-[#c3bcbb]/40 decoration-1 underline-offset-4 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
+                className="mt-1 inline-flex min-h-11 items-center font-mono text-[13px] font-medium leading-snug tracking-[0.01em] text-white underline decoration-[#c3bcbb]/40 decoration-1 underline-offset-4 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
               >
                 61 Baird Place, St. John&apos;s, NL A1B 2A7
               </a>
@@ -273,7 +273,7 @@ export default function Hero() {
               <p className="label-mono text-[#c3bcbb]">Tap to call</p>
               <a
                 href={SITE.phoneHref}
-                className="mt-1 inline-flex min-h-11 items-center whitespace-nowrap rounded-full font-display text-[1.35rem] font-semibold leading-none tracking-[-0.01em] text-[#c3bcbb] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
+                className="mt-1 inline-flex min-h-11 items-center whitespace-nowrap font-display text-[1.35rem] font-semibold leading-none tracking-[-0.01em] text-[#c3bcbb] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
               >
                 {SITE.phoneDisplay}
               </a>

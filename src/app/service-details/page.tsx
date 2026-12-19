@@ -32,7 +32,7 @@ export default function ServiceDetailsPage() {
               <li key={service.id}>
                 <a
                   href={`#${service.id}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#c3bcbb]/25 bg-black/50 px-4 font-mono text-[11px] uppercase tracking-[0.1em] text-[#e8e8e8] transition-colors hover:border-[#c3bcbb] hover:bg-[linear-gradient(180deg,#f2f2f2_0%,#c3bcbb_55%,#8a8a8a_100%)] hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-[#c3bcbb]/25 bg-black/50 px-4 font-mono text-[11px] uppercase tracking-[0.1em] text-[#e8e8e8] transition-colors hover:border-[#c3bcbb] hover:bg-[linear-gradient(180deg,#f2f2f2_0%,#c3bcbb_55%,#8a8a8a_100%)] hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
                 >
                   <span aria-hidden="true" className="text-[#c3bcbb]">
                     {String(index + 1).padStart(2, "0")}
@@ -44,7 +44,7 @@ export default function ServiceDetailsPage() {
             <li>
               <a
                 href="#electrical"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#c3bcbb]/25 bg-black/50 px-4 font-mono text-[11px] uppercase tracking-[0.1em] text-[#e8e8e8] transition-colors hover:border-[#c3bcbb] hover:bg-[linear-gradient(180deg,#f2f2f2_0%,#c3bcbb_55%,#8a8a8a_100%)] hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-[4px] border border-[#c3bcbb]/25 bg-black/50 px-4 font-mono text-[11px] uppercase tracking-[0.1em] text-[#e8e8e8] transition-colors hover:border-[#c3bcbb] hover:bg-[linear-gradient(180deg,#f2f2f2_0%,#c3bcbb_55%,#8a8a8a_100%)] hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
               >
                 <span aria-hidden="true" className="text-[#c3bcbb]">
                   08
@@ -111,7 +111,7 @@ export default function ServiceDetailsPage() {
                         </Link>
                         <a
                           href="#top"
-                          className="inline-flex min-h-11 items-center rounded-full font-mono text-[11px] uppercase tracking-[0.12em] text-[#6b6b6b] underline decoration-[#6b6b6b]/60 underline-offset-4 transition-colors hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
+                          className="inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.12em] text-[#6b6b6b] underline decoration-[#6b6b6b]/60 underline-offset-4 transition-colors hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
                         >
                           Back to top ↑
                         </a>
@@ -127,7 +127,7 @@ export default function ServiceDetailsPage() {
                               <li key={item} className="flex gap-2.5 text-[15px] leading-snug text-[#1a1a1a]">
                                 <span
                                   aria-hidden="true"
-                                  className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-[#1a1a1a] text-white"
+                                  className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-[3px] bg-[#1a1a1a] text-white"
                                 >
                                   <Check className="size-2.5" strokeWidth={3} />
                                 </span>
@@ -200,7 +200,7 @@ export default function ServiceDetailsPage() {
                     </Link>
                     <a
                       href="#top"
-                      className="inline-flex min-h-11 items-center rounded-full font-mono text-[11px] uppercase tracking-[0.12em] text-[#6b6b6b] underline decoration-[#6b6b6b]/60 underline-offset-4 transition-colors hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
+                      className="inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.12em] text-[#6b6b6b] underline decoration-[#6b6b6b]/60 underline-offset-4 transition-colors hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
                     >
                       Back to top ↑
                     </a>
@@ -216,7 +216,7 @@ export default function ServiceDetailsPage() {
                           <li key={item} className="flex gap-2.5 text-[15px] leading-snug text-[#1a1a1a]">
                             <span
                               aria-hidden="true"
-                              className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-[#1a1a1a] text-white"
+                              className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-[3px] bg-[#1a1a1a] text-white"
                             >
                               <Check className="size-2.5" strokeWidth={3} />
                             </span>
@@ -257,7 +257,7 @@ export default function ServiceDetailsPage() {
               </div>
               <Link
                 href="/quote?service=Basic%20Electrical%20Diagnostics"
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#1a1a1a] underline decoration-[#6b6b6b] decoration-2 underline-offset-[6px] transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#1a1a1a] underline decoration-[#6b6b6b] decoration-2 underline-offset-[6px] transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
               >
                 Ask about your issue
                 <span aria-hidden="true">→</span>

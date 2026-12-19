@@ -17,7 +17,7 @@ export default function CtaBand({
   body?: string;
 }) {
   return (
-    <section className="section-dark relative mx-3 my-6 overflow-hidden rounded-[2rem] text-white md:mx-6 md:my-8 md:rounded-[2.5rem]">
+    <section className="section-dark relative mx-3 my-6 overflow-hidden rounded-[8px] text-white md:mx-6 md:my-8">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_15%_20%,rgba(195,188,187,0.14),transparent_70%)]"

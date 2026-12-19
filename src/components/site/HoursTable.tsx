@@ -63,7 +63,7 @@ export default function HoursTable() {
                 <th scope="row" className="py-1.5 pl-1 text-left align-middle">
                   <span
                     className={cn(
-                      "flex flex-wrap items-center gap-2.5 rounded-full py-2 pl-3 pr-2",
+                      "flex flex-wrap items-center gap-2.5 rounded-[4px] py-2 pl-3 pr-2",
                       isToday && "bg-[#1a1a1a]",
                     )}
                   >
@@ -78,7 +78,7 @@ export default function HoursTable() {
                     {isToday && (
                       <Badge
                         variant="outline"
-                        className="h-auto rounded-full border-white/80 bg-transparent px-2 py-1 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-white"
+                        className="h-auto rounded-[4px] border-white/80 bg-transparent px-2 py-1 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-white"
                       >
                         Today
                       </Badge>
@@ -88,7 +88,7 @@ export default function HoursTable() {
                 <td className="py-1.5 pr-1 text-right align-middle">
                   <span
                     className={cn(
-                      "inline-block rounded-full py-2 pl-2 pr-3 font-mono text-[13px] tracking-[0.02em] md:text-sm",
+                      "inline-block rounded-[4px] py-2 pl-2 pr-3 font-mono text-[13px] tracking-[0.02em] md:text-sm",
                       isToday && "bg-[#1a1a1a] font-semibold",
                       day.closed && !isToday ? "text-[#6b6b6b]" : "text-inherit",
                     )}

@@ -60,14 +60,14 @@ export default function ServicesAccordion({ showDetailsLink = false }: { showDet
             borderGlow={0.9}
             proximity={70}
             smoothing={0.3}
-            className="rounded-3xl! p-0!"
+            className="rounded-[8px]! p-0!"
             style={spotlightStyle}
           >
             <AccordionItem value={service.id} className="border-b-0">
               <div className="flex items-stretch [&>[data-slot=accordion-header]]:flex-1">
                 <AccordionTrigger
                   showArrow={false}
-                  className="group/row-trigger min-h-[84px] flex-1 items-center gap-4 rounded-3xl! px-4 py-4 text-left hover:no-underline focus-visible:ring-2 focus-visible:ring-[#6b6b6b] focus-visible:ring-inset md:gap-5 md:px-6 md:py-5"
+                  className="group/row-trigger min-h-[84px] flex-1 items-center gap-4 rounded-[8px]! px-4 py-4 text-left hover:no-underline focus-visible:ring-2 focus-visible:ring-[#6b6b6b] focus-visible:ring-inset md:gap-5 md:px-6 md:py-5"
                 >
                   <span className="photo-frame hidden size-16 shrink-0 sm:block md:size-20">
                     <Image
@@ -85,7 +85,7 @@ export default function ServicesAccordion({ showDetailsLink = false }: { showDet
                     <span className="block font-display text-[clamp(1.3rem,2.8vw,2rem)] font-bold leading-[1.1] tracking-[-0.02em] text-[#1a1a1a] transition-colors duration-200 group-hover/row-trigger:text-[#6b6b6b]">
                       {service.name}
                     </span>
-                    <span className="mt-2 inline-flex max-w-full rounded-full bg-[linear-gradient(180deg,#f2f2f2_0%,#c3bcbb_55%,#8a8a8a_100%)] px-3 py-1.5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-[#1a1a1a] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] md:text-[10.5px]">
+                    <span className="mt-2 inline-flex max-w-full rounded-[4px] bg-[linear-gradient(180deg,#f2f2f2_0%,#c3bcbb_55%,#8a8a8a_100%)] px-3 py-1.5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-[#1a1a1a] shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] md:text-[10.5px]">
                       {service.tag}
                     </span>
                   </span>
@@ -99,7 +99,7 @@ export default function ServicesAccordion({ showDetailsLink = false }: { showDet
                       borderColor: isOpen ? "#1a1a1a" : "rgba(107, 107, 107, 0.45)",
                     }}
                     transition={spring}
-                    className="grid size-10 shrink-0 place-items-center rounded-full border"
+                    className="grid size-10 shrink-0 place-items-center rounded-md border"
                   >
                     <ChevronDown className="size-5" strokeWidth={2} />
                   </motion.span>
@@ -148,7 +148,7 @@ export default function ServicesAccordion({ showDetailsLink = false }: { showDet
                               <li key={item} className="flex gap-2.5 text-[15px] leading-snug text-[#1a1a1a]">
                                 <span
                                   aria-hidden="true"
-                                  className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-[#1a1a1a] text-white"
+                                  className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-[3px] bg-[#1a1a1a] text-white"
                                 >
                                   <Check className="size-2.5" strokeWidth={3} />
                                 </span>
@@ -187,7 +187,7 @@ export default function ServicesAccordion({ showDetailsLink = false }: { showDet
                         {showDetailsLink && (
                           <Link
                             href={`/service-details#${service.id}`}
-                            className="inline-flex min-h-11 items-center gap-1.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#1a1a1a] underline decoration-[#6b6b6b] decoration-2 underline-offset-[6px] transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
+                            className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#1a1a1a] underline decoration-[#6b6b6b] decoration-2 underline-offset-[6px] transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
                           >
                             Full details
                             <span aria-hidden="true">→</span>

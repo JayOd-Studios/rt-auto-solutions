@@ -67,7 +67,7 @@ export default function ProjectDetailsPage() {
                 <li key={item.label}>
                   <BlurFade inView delay={0.04 * (index % 4)} offset={10} className="h-full">
                     <figure className="card-metal flex h-full flex-col overflow-hidden p-3">
-                      <div className="photo-frame aspect-[4/3] w-full rounded-[1.15rem]">
+                      <div className="photo-frame aspect-[4/3] w-full">
                         <Image
                           src={asset(photo.src)}
                           alt={photo.alt}
@@ -112,14 +112,14 @@ export default function ProjectDetailsPage() {
                       <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 pt-5">
                         <Link
                           href={`/quote?service=${encodeURIComponent(card.name)}`}
-                          className="inline-flex min-h-11 items-center gap-1.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#1a1a1a] underline decoration-[#6b6b6b] decoration-2 underline-offset-[6px] transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
+                          className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#1a1a1a] underline decoration-[#6b6b6b] decoration-2 underline-offset-[6px] transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
                         >
                           Request a quote
                           <span aria-hidden="true">→</span>
                         </Link>
                         <Link
                           href={card.detailsHref}
-                          className="inline-flex min-h-11 items-center rounded-full font-mono text-[11px] uppercase tracking-[0.12em] text-[#6b6b6b] underline decoration-[#6b6b6b]/50 underline-offset-4 transition-colors hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
+                          className="inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.12em] text-[#6b6b6b] underline decoration-[#6b6b6b]/50 underline-offset-4 transition-colors hover:text-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6b6b6b]"
                         >
                           Details
                         </Link>
@@ -143,7 +143,7 @@ export default function ProjectDetailsPage() {
                     <BlurFade inView delay={0.04 * index} offset={10} className="h-full">
                       <div className="card-metal flex h-full flex-col p-5 md:p-6">
                         <div className="flex items-center gap-3">
-                          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#1a1a1a] text-white">
+                          <span className="grid size-11 shrink-0 place-items-center rounded-md bg-[#1a1a1a] text-white">
                             <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
                           </span>
                           <span className="label-mono text-[#6b6b6b]">Step {step.n}</span>
