@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Barlow, IBM_Plex_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import Providers from "@/components/site/Providers";
 import { BASE_PATH } from "@/lib/asset";
 import {
@@ -12,17 +12,11 @@ import {
 } from "@/lib/seo";
 import "./globals.css";
 
-const barlow = Barlow({
-  variable: "--font-barlow",
-  weight: ["400", "500", "600", "700"],
+/* One family for the whole site: Archivo, variable width axis for expanded display */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -81,18 +75,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#1b1d1f",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en-CA"
-      data-scroll-behavior="smooth"
-      className={`${barlow.variable} ${plexMono.variable}`}
-    >
+    <html lang="en-CA" className={archivo.variable}>
       <body>
         <Providers>{children}</Providers>
       </body>

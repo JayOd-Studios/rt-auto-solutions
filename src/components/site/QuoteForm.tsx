@@ -2,12 +2,9 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { AlertCircle, CheckCircle2, Info, Mail } from "lucide-react";
 import { toast } from "sonner";
-import { BorderBeam } from "@/components/ui/border-beam";
-import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -17,59 +14,76 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { cn } from "@/lib/utils";
 import { SITE } from "@/lib/site";
 import { SERVICE_OPTIONS } from "@/lib/services";
 
-type FormValues = {
-  name: string;
-  email: string;
+export type FormValues = {
+  service: string;
+  urgency: string;
   year: string;
   make: string;
   model: string;
-  service: string;
+  name: string;
+  email: string;
   description: string;
 };
 
 type FormErrors = Partial<Record<keyof FormValues, string>>;
 
 const EMPTY_FORM: FormValues = {
-  name: "",
-  email: "",
+  service: "",
+  urgency: "",
   year: "",
   make: "",
   model: "",
-  service: "",
+  name: "",
+  email: "",
   description: "",
 };
 
+export const URGENCY_OPTIONS = [
+  "As soon as possible",
+  "Within the next week",
+  "Planning ahead",
+  "Not sure yet",
+];
+
+const STEPS = [
+  { title: "Service and timing", fields: ["service", "urgency"] as (keyof FormValues)[] },
+  { title: "Vehicle", fields: ["year", "make", "model"] as (keyof FormValues)[] },
+  { title: "Contact", fields: ["name", "email", "description"] as (keyof FormValues)[] },
+];
+
 const FIELD_ORDER: (keyof FormValues)[] = [
-  "name",
-  "email",
+  "service",
+  "urgency",
   "year",
   "make",
   "model",
-  "service",
+  "name",
+  "email",
   "description",
 ];
 
 const FIELD_IDS: Record<keyof FormValues, string> = {
-  name: "quote-name",
-  email: "quote-email",
+  service: "quote-service",
+  urgency: "quote-urgency-0",
   year: "quote-year",
   make: "quote-make",
   model: "quote-model",
-  service: "quote-service",
+  name: "quote-name",
+  email: "quote-email",
   description: "quote-description",
 };
 
 const FIELD_LABELS: Record<keyof FormValues, string> = {
-  name: "Name",
-  email: "Email",
+  service: "Service needed",
+  urgency: "Timing",
   year: "Year",
   make: "Make",
   model: "Model",
-  service: "Service needed",
+  name: "Name",
+  email: "Email",
   description: "Description",
 };
 
@@ -77,6 +91,7 @@ function getMaxYear() {
   return new Date().getFullYear() + 1;
 }
 
+/** Validate every field. No invented rules: year must be a real 4-digit year, email must look like one. */
 export function validateQuote(values: FormValues): FormErrors {
   const errors: FormErrors = {};
   const name = values.name.trim();
@@ -85,13 +100,12 @@ export function validateQuote(values: FormValues): FormErrors {
   const make = values.make.trim();
   const model = values.model.trim();
   const service = values.service.trim();
+  const urgency = values.urgency.trim();
   const description = values.description.trim();
 
-  if (name.length < 2) errors.name = "Enter your name (at least 2 characters).";
-
-  if (!email) errors.email = "Enter your email address.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
-    errors.email = "Enter a valid email address, like name@example.com.";
+  if (!service || !SERVICE_OPTIONS.includes(service))
+    errors.service = "Choose the service you need.";
+  if (!URGENCY_OPTIONS.includes(urgency)) errors.urgency = "Choose when you need the work done.";
 
   if (!/^\d{4}$/.test(year)) errors.year = "Enter a 4-digit year, like 2018.";
   else {
@@ -99,18 +113,30 @@ export function validateQuote(values: FormValues): FormErrors {
     if (yearNumber < 1900 || yearNumber > getMaxYear())
       errors.year = `Enter a year between 1900 and ${getMaxYear()}.`;
   }
-
   if (make.length < 2) errors.make = "Enter the vehicle make, like Toyota.";
   if (model.length < 1) errors.model = "Enter the vehicle model, like Corolla.";
-  if (!service || !SERVICE_OPTIONS.includes(service))
-    errors.service = "Choose the service you need.";
 
+  if (name.length < 2) errors.name = "Enter your name (at least 2 characters).";
+  if (!email) errors.email = "Enter your email address.";
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+    errors.email = "Enter a valid email address, like name@example.com.";
   if (description.length < 10)
     errors.description = "Tell us a little more (at least 10 characters).";
 
   return errors;
 }
 
+/** Validate one step of the form. */
+export function validateStep(step: number, values: FormValues): FormErrors {
+  const all = validateQuote(values);
+  const errors: FormErrors = {};
+  for (const field of STEPS[step]?.fields ?? []) {
+    if (all[field]) errors[field] = all[field];
+  }
+  return errors;
+}
+
+/** Email draft with the request details, addressed to the shop. */
 export function buildMailto(values: FormValues): string {
   const subject = `Quote request: ${values.service} — ${values.year} ${values.make} ${values.model}`;
   const body = [
@@ -122,6 +148,7 @@ export function buildMailto(values: FormValues): string {
     `Email: ${values.email.trim()}`,
     `Vehicle: ${values.year.trim()} ${values.make.trim()} ${values.model.trim()}`,
     `Service needed: ${values.service.trim()}`,
+    `Timing: ${values.urgency.trim()}`,
     "",
     "Details:",
     values.description.trim(),
@@ -144,34 +171,30 @@ function launchMailto(href: string) {
   link.remove();
 }
 
-const fieldClass =
-  "h-12 min-h-11 w-full rounded-md border border-[#6b6b6b] bg-[#0b0b0b] px-4 text-base text-white placeholder:text-[#9a9a9a] transition-colors focus-visible:border-[#c3bcbb] focus-visible:ring-2 focus-visible:ring-[#c3bcbb]/40 aria-invalid:border-white aria-invalid:ring-2 aria-invalid:ring-white/25";
-
-const labelClass = "label-mono block text-[#e8e8e8]";
-
-const primaryButtonClass =
-  "btn-metal h-13 min-h-12 px-7 text-xs tracking-[0.16em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]";
-
-const outlineButtonClass =
-  "btn-metal-ghost h-12 min-h-12 px-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]";
+const labelClass = "block text-[15px] font-semibold text-[#141414]";
+const reqClass = "font-normal text-[#55585c]";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p
-      id={id}
-      className="mt-1.5 flex items-start gap-1.5 font-mono text-[11px] leading-snug tracking-[0.01em] text-white"
-    >
-      <AlertCircle aria-hidden="true" className="mt-px size-3.5 shrink-0" />
+    <p id={id} className="mt-1.5 flex items-start gap-1.5 text-[14px] leading-snug text-[#141414]">
+      <AlertCircle aria-hidden="true" className="mt-px size-4 shrink-0" />
       <span>{message}</span>
     </p>
   );
 }
 
+function focusField(key: keyof FormValues) {
+  const field = document.getElementById(FIELD_IDS[key]);
+  field?.focus();
+}
+
 /**
- * EFFECT: "Beam Focus" — Magic UI BorderBeam traces the quote panel border
- * in silver; Motion swaps the form and the success panel with a short cross-fade.
- * A service link like /quote?service=Brakes preselects that service in the form.
+ * Three-step quote form: service and timing, vehicle, contact. Each step is
+ * checked before the next opens, and the final step opens the visitor's email
+ * app with a draft addressed to inquiry@rt-autosolutions.ca. Motion (LazyMotion
+ * m.div) only fades and shifts the current step; reduced motion turns it off.
+ * ?service= preselects a service until the visitor picks one in the form.
  */
 export default function QuoteForm() {
   const searchParams = useSearchParams();
@@ -180,13 +203,17 @@ export default function QuoteForm() {
 
   const [values, setValues] = useState<FormValues>(EMPTY_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [status, setStatus] = useState<"idle" | "sent">("idle");
   const [submitted, setSubmitted] = useState<FormValues | null>(null);
   const lastMailtoRef = useRef("");
+  const reduceMotion = useReducedMotion();
 
-  // The service from the link is used until the visitor picks one in the form.
-  const effectiveService = values.service || preselected;
-  const effectiveValues: FormValues = { ...values, service: effectiveService };
+  const effectiveValues: FormValues = {
+    ...values,
+    service: values.service || preselected,
+  };
   const shownValues = submitted ?? effectiveValues;
 
   const setField = (key: keyof FormValues, value: string) => {
@@ -199,24 +226,49 @@ export default function QuoteForm() {
     });
   };
 
+  const goNext = () => {
+    const nextErrors = validateStep(step, effectiveValues);
+    setErrors(nextErrors);
+    const firstInvalid = STEPS[step]?.fields.find((key) => nextErrors[key]);
+    if (firstInvalid) {
+      window.setTimeout(() => focusField(firstInvalid), 0);
+      return;
+    }
+    setDirection(1);
+    setStep((current) => Math.min(current + 1, STEPS.length - 1));
+  };
+
+  const goBack = () => {
+    setErrors({});
+    setDirection(-1);
+    setStep((current) => Math.max(current - 1, 0));
+  };
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = effectiveValues;
-    const nextErrors = validateQuote(data);
-    setErrors(nextErrors);
-
-    const firstInvalid = FIELD_ORDER.find((key) => nextErrors[key]);
-    if (firstInvalid) {
-      toast.error("Please check the highlighted fields.");
-      const field = document.getElementById(FIELD_IDS[firstInvalid]);
-      field?.focus();
+    if (step < STEPS.length - 1) {
+      goNext();
       return;
     }
 
-    const mailto = buildMailto(data);
+    const nextErrors = validateQuote(effectiveValues);
+    setErrors(nextErrors);
+    const firstInvalid = FIELD_ORDER.find((key) => nextErrors[key]);
+    if (firstInvalid) {
+      toast.error("Please check the highlighted fields.");
+      const invalidStep = STEPS.findIndex((item) => item.fields.includes(firstInvalid));
+      if (invalidStep >= 0 && invalidStep !== step) {
+        setDirection(invalidStep > step ? 1 : -1);
+        setStep(invalidStep);
+      }
+      window.setTimeout(() => focusField(firstInvalid), 0);
+      return;
+    }
+
+    const mailto = buildMailto(effectiveValues);
     lastMailtoRef.current = mailto;
     launchMailto(mailto);
-    setSubmitted(data);
+    setSubmitted(effectiveValues);
     setStatus("sent");
     toast.success("Email draft ready", {
       description: "Send it from your email app to finish your quote request.",
@@ -228,299 +280,365 @@ export default function QuoteForm() {
     setSubmitted(null);
     setValues(EMPTY_FORM);
     setErrors({});
-    window.setTimeout(() => document.getElementById("quote-name")?.focus(), 80);
+    setStep(0);
+    setDirection(1);
+    window.setTimeout(() => document.getElementById("quote-service")?.focus(), 80);
   };
 
-  return (
-    <div className="card-dark relative overflow-hidden p-5 text-white sm:p-7 md:p-9">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 motion-reduce:hidden">
-        <BorderBeam size={300} duration={12} colorFrom="#c3bcbb" colorTo="#ffffff" borderWidth={2} />
-      </div>
+  const offset = reduceMotion ? 0 : 16;
 
+  return (
+    <div className="card p-5 text-[#141414] sm:p-7 md:p-8">
       <AnimatePresence mode="wait" initial={false}>
         {status === "idle" ? (
-          <motion.div
+          <m.div
             key="quote-form"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="flex items-start gap-3 rounded-[8px] border border-[#c3bcbb]/20 bg-black/60 px-4 py-3.5">
-              <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#c3bcbb]" />
-              <p className="text-[14px] leading-relaxed text-[#e8e8e8] md:text-[15px]">
-                <strong className="font-semibold text-white">This form opens your email app.</strong>{" "}
-                Submitting fills in an email to{" "}
-                <span className="whitespace-nowrap font-mono text-[13px] text-[#c3bcbb]">
-                  {SITE.email}
-                </span>{" "}
-                with your details. Nothing is sent from this website.
+            <div className="flex items-start gap-3 border border-[#c9cdd2] bg-[#f7f7f5] px-4 py-3.5">
+              <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#141414]" />
+              <p className="text-[15px] leading-relaxed text-[#2b2e31]">
+                <strong className="font-semibold text-[#141414]">
+                  This form opens your email app.
+                </strong>{" "}
+                Submitting fills in a draft to{" "}
+                <span className="font-medium">{SITE.email}</span>. Nothing is sent from this
+                website until you press send.
               </p>
             </div>
 
-            <Separator className="mt-5 bg-[#c3bcbb]/15" />
+            {/* Step progress: text plus flat segments, orange marks the active step */}
+            <div className="mt-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="text-[15px] font-semibold text-[#141414]">
+                  Step {step + 1} of {STEPS.length}: {STEPS[step].title}
+                </p>
+                <p className="text-[14px] text-[#55585c]" aria-live="polite">
+                  {Math.round(((step + 1) / STEPS.length) * 100)}%
+                </p>
+              </div>
+              <ol className="mt-2 flex gap-1.5" aria-hidden="true">
+                {STEPS.map((item, index) => (
+                  <li key={item.title} className="h-1.5 flex-1 rounded-[2px] bg-[#e4e3df]">
+                    <span
+                      className={
+                        index <= step ? "block h-full rounded-[2px] bg-[#e85d04]" : "block h-full"
+                      }
+                    />
+                  </li>
+                ))}
+              </ol>
+            </div>
 
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="mt-6 grid gap-x-5 gap-y-5 md:grid-cols-6"
+              className="mt-6"
               aria-label="Request a quote"
             >
-              <div className="md:col-span-3">
-                <label htmlFor="quote-name" className={labelClass}>
-                  Name <span className="text-[#c3bcbb]">(required)</span>
-                </label>
-                <Input
-                  id="quote-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Your full name"
-                  value={values.name}
-                  onChange={(event) => setField("name", event.target.value)}
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? "quote-name-error" : undefined}
-                  className={cn(fieldClass, "mt-2")}
-                />
-                <FieldError id="quote-name-error" message={errors.name} />
-              </div>
-
-              <div className="md:col-span-3">
-                <label htmlFor="quote-email" className={labelClass}>
-                  Email <span className="text-[#c3bcbb]">(required)</span>
-                </label>
-                <Input
-                  id="quote-email"
-                  name="email"
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  placeholder="name@example.com"
-                  value={values.email}
-                  onChange={(event) => setField("email", event.target.value)}
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? "quote-email-error" : undefined}
-                  className={cn(fieldClass, "mt-2")}
-                />
-                <FieldError id="quote-email-error" message={errors.email} />
-              </div>
-
-              <div className="md:col-span-2">
-                <label htmlFor="quote-year" className={labelClass}>
-                  Vehicle year <span className="text-[#c3bcbb]">(required)</span>
-                </label>
-                <Input
-                  id="quote-year"
-                  name="year"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="off"
-                  maxLength={4}
-                  placeholder="2018"
-                  value={values.year}
-                  onChange={(event) => setField("year", event.target.value.replace(/[^\d]/g, ""))}
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.year)}
-                  aria-describedby={errors.year ? "quote-year-error" : undefined}
-                  className={cn(fieldClass, "mt-2")}
-                />
-                <FieldError id="quote-year-error" message={errors.year} />
-              </div>
-
-              <div className="md:col-span-2">
-                <label htmlFor="quote-make" className={labelClass}>
-                  Make <span className="text-[#c3bcbb]">(required)</span>
-                </label>
-                <Input
-                  id="quote-make"
-                  name="make"
-                  type="text"
-                  autoComplete="off"
-                  placeholder="Toyota"
-                  value={values.make}
-                  onChange={(event) => setField("make", event.target.value)}
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.make)}
-                  aria-describedby={errors.make ? "quote-make-error" : undefined}
-                  className={cn(fieldClass, "mt-2")}
-                />
-                <FieldError id="quote-make-error" message={errors.make} />
-              </div>
-
-              <div className="md:col-span-2">
-                <label htmlFor="quote-model" className={labelClass}>
-                  Model <span className="text-[#c3bcbb]">(required)</span>
-                </label>
-                <Input
-                  id="quote-model"
-                  name="model"
-                  type="text"
-                  autoComplete="off"
-                  placeholder="Corolla"
-                  value={values.model}
-                  onChange={(event) => setField("model", event.target.value)}
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.model)}
-                  aria-describedby={errors.model ? "quote-model-error" : undefined}
-                  className={cn(fieldClass, "mt-2")}
-                />
-                <FieldError id="quote-model-error" message={errors.model} />
-              </div>
-
-              <div className="md:col-span-6">
-                <label htmlFor="quote-service" className={labelClass}>
-                  Service needed <span className="text-[#c3bcbb]">(required)</span>
-                </label>
-                <Select
-                  value={effectiveService || null}
-                  onValueChange={(value) => setField("service", (value as string) ?? "")}
+              <AnimatePresence mode="wait" initial={false}>
+                <m.div
+                  key={step}
+                  initial={{ opacity: 0, x: direction * offset }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -direction * offset }}
+                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <SelectTrigger
-                    id="quote-service"
-                    aria-required="true"
-                    aria-invalid={Boolean(errors.service)}
-                    aria-describedby={errors.service ? "quote-service-error" : undefined}
-                    className="mt-2 h-12! min-h-11 w-full min-w-0 rounded-md! border-[#6b6b6b] bg-[#0b0b0b] px-4 text-base text-white data-placeholder:text-[#9a9a9a] focus-visible:border-[#c3bcbb] focus-visible:ring-2 focus-visible:ring-[#c3bcbb]/40 aria-invalid:border-white"
-                  >
-                    <SelectValue placeholder="Select a service" />
-                  </SelectTrigger>
-                  <SelectContent className="rounded-[8px] border border-[#c3bcbb]/25 bg-[#0b0b0b] text-white">
-                    {SERVICE_OPTIONS.map((name) => (
-                      <SelectItem
-                        key={name}
-                        value={name}
-                        className="min-h-11 rounded-[4px] px-4 text-[15px] focus:bg-[#c3bcbb] focus:text-[#1a1a1a]"
-                      >
-                        {name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <FieldError id="quote-service-error" message={errors.service} />
-              </div>
+                  {step === 0 && (
+                    <div className="grid gap-5">
+                      <div>
+                        <label htmlFor="quote-service" className={labelClass}>
+                          Service needed <span className={reqClass}>(required)</span>
+                        </label>
+                        <Select
+                          value={effectiveValues.service || null}
+                          onValueChange={(value) => setField("service", (value as string) ?? "")}
+                        >
+                          <SelectTrigger
+                            id="quote-service"
+                            aria-required="true"
+                            aria-invalid={Boolean(errors.service)}
+                            aria-describedby={errors.service ? "quote-service-error" : undefined}
+                            className="mt-2"
+                          >
+                            <SelectValue placeholder="Select a service" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {SERVICE_OPTIONS.map((name) => (
+                              <SelectItem key={name} value={name}>
+                                {name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FieldError id="quote-service-error" message={errors.service} />
+                      </div>
 
-              <div className="md:col-span-6">
-                <label htmlFor="quote-description" className={labelClass}>
-                  Description <span className="text-[#c3bcbb]">(required)</span>
-                </label>
-                <Textarea
-                  id="quote-description"
-                  name="description"
-                  rows={5}
-                  placeholder="What is the vehicle doing? Sounds, warning lights, when it started, and anything you have already tried."
-                  value={values.description}
-                  onChange={(event) => setField("description", event.target.value)}
-                  aria-required="true"
-                  aria-invalid={Boolean(errors.description)}
-                  aria-describedby={
-                    errors.description ? "quote-description-error" : "quote-description-hint"
-                  }
-                  className={cn(fieldClass, "mt-2 min-h-[132px] py-3 leading-relaxed")}
-                />
-                <p
-                  id="quote-description-hint"
-                  className="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#c3bcbb]"
-                >
-                  The more detail you give, the more useful our reply will be.
-                </p>
-                <FieldError id="quote-description-error" message={errors.description} />
-              </div>
+                      <fieldset aria-describedby={errors.urgency ? "quote-urgency-error" : undefined}>
+                        <legend className={labelClass}>
+                          When do you need the work done? <span className={reqClass}>(required)</span>
+                        </legend>
+                        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                          {URGENCY_OPTIONS.map((option, index) => (
+                            <label key={option} className="relative block cursor-pointer">
+                              <input
+                                id={`quote-urgency-${index}`}
+                                type="radio"
+                                name="urgency"
+                                value={option}
+                                checked={effectiveValues.urgency === option}
+                                onChange={() => setField("urgency", option)}
+                                className="peer sr-only"
+                              />
+                              <span className="flex min-h-12 items-center rounded-[6px] border border-[#6f7479] bg-white px-3.5 text-[15px] text-[#141414] transition-colors peer-checked:border-[#141414] peer-checked:bg-[#141414] peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#141414]">
+                                {option}
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+                        <FieldError id="quote-urgency-error" message={errors.urgency} />
+                      </fieldset>
+                    </div>
+                  )}
 
-              <div className="flex flex-col gap-4 md:col-span-6 md:flex-row md:items-center md:justify-between">
-                <Button type="submit" size="lg" className={cn(primaryButtonClass, "group")}>
-                  Open my email draft
-                  <span
-                    aria-hidden="true"
-                    className="text-base leading-none transition-transform duration-200 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </Button>
-                <p className="max-w-xs font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.1em] text-[#c3bcbb]">
-                  Opens your email app. No email is sent from this site.
-                </p>
+                  {step === 1 && (
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div className="sm:col-span-2">
+                        <p className="text-[15px] leading-relaxed text-[#55585c]">
+                          Tell us the vehicle the request is for.
+                        </p>
+                      </div>
+                      <div>
+                        <label htmlFor="quote-year" className={labelClass}>
+                          Year <span className={reqClass}>(required)</span>
+                        </label>
+                        <Input
+                          id="quote-year"
+                          name="year"
+                          type="text"
+                          inputMode="numeric"
+                          autoComplete="off"
+                          maxLength={4}
+                          placeholder="2018"
+                          value={values.year}
+                          onChange={(event) =>
+                            setField("year", event.target.value.replace(/[^\d]/g, ""))
+                          }
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.year)}
+                          aria-describedby={errors.year ? "quote-year-error" : undefined}
+                          className="mt-2"
+                        />
+                        <FieldError id="quote-year-error" message={errors.year} />
+                      </div>
+                      <div>
+                        <label htmlFor="quote-make" className={labelClass}>
+                          Make <span className={reqClass}>(required)</span>
+                        </label>
+                        <Input
+                          id="quote-make"
+                          name="make"
+                          type="text"
+                          autoComplete="off"
+                          placeholder="Toyota"
+                          value={values.make}
+                          onChange={(event) => setField("make", event.target.value)}
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.make)}
+                          aria-describedby={errors.make ? "quote-make-error" : undefined}
+                          className="mt-2"
+                        />
+                        <FieldError id="quote-make-error" message={errors.make} />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label htmlFor="quote-model" className={labelClass}>
+                          Model <span className={reqClass}>(required)</span>
+                        </label>
+                        <Input
+                          id="quote-model"
+                          name="model"
+                          type="text"
+                          autoComplete="off"
+                          placeholder="Corolla"
+                          value={values.model}
+                          onChange={(event) => setField("model", event.target.value)}
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.model)}
+                          aria-describedby={errors.model ? "quote-model-error" : undefined}
+                          className="mt-2"
+                        />
+                        <FieldError id="quote-model-error" message={errors.model} />
+                      </div>
+                    </div>
+                  )}
+
+                  {step === 2 && (
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <label htmlFor="quote-name" className={labelClass}>
+                          Name <span className={reqClass}>(required)</span>
+                        </label>
+                        <Input
+                          id="quote-name"
+                          name="name"
+                          type="text"
+                          autoComplete="name"
+                          placeholder="Your full name"
+                          value={values.name}
+                          onChange={(event) => setField("name", event.target.value)}
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.name)}
+                          aria-describedby={errors.name ? "quote-name-error" : undefined}
+                          className="mt-2"
+                        />
+                        <FieldError id="quote-name-error" message={errors.name} />
+                      </div>
+                      <div>
+                        <label htmlFor="quote-email" className={labelClass}>
+                          Email <span className={reqClass}>(required)</span>
+                        </label>
+                        <Input
+                          id="quote-email"
+                          name="email"
+                          type="email"
+                          inputMode="email"
+                          autoComplete="email"
+                          placeholder="name@example.com"
+                          value={values.email}
+                          onChange={(event) => setField("email", event.target.value)}
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.email)}
+                          aria-describedby={errors.email ? "quote-email-error" : undefined}
+                          className="mt-2"
+                        />
+                        <FieldError id="quote-email-error" message={errors.email} />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label htmlFor="quote-description" className={labelClass}>
+                          What is the vehicle doing? <span className={reqClass}>(required)</span>
+                        </label>
+                        <Textarea
+                          id="quote-description"
+                          name="description"
+                          rows={5}
+                          placeholder="Sounds, warning lights, when it started, and anything you have already tried."
+                          value={values.description}
+                          onChange={(event) => setField("description", event.target.value)}
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.description)}
+                          aria-describedby={
+                            errors.description ? "quote-description-error" : "quote-description-hint"
+                          }
+                          className="mt-2"
+                        />
+                        <p id="quote-description-hint" className="mt-1.5 text-[14px] text-[#55585c]">
+                          The more detail you give, the more useful our reply will be.
+                        </p>
+                        <FieldError id="quote-description-error" message={errors.description} />
+                      </div>
+                    </div>
+                  )}
+                </m.div>
+              </AnimatePresence>
+
+              <div className="mt-7 flex flex-col-reverse gap-3 border-t border-[#c9cdd2] pt-5 sm:flex-row sm:items-center sm:justify-between">
+                {step === 0 ? (
+                  <p className="text-[14px] text-[#55585c]">
+                    Takes about a minute. No account needed.
+                  </p>
+                ) : (
+                  <button type="button" onClick={goBack} className="btn btn-line">
+                    Back
+                  </button>
+                )}
+
+                {step < STEPS.length - 1 ? (
+                  <button type="submit" className="btn btn-ink">
+                    Continue
+                    <span aria-hidden="true">→</span>
+                  </button>
+                ) : (
+                  <button type="submit" className="btn btn-orange">
+                    <Mail aria-hidden="true" className="size-4 shrink-0" />
+                    Open my email draft
+                  </button>
+                )}
               </div>
             </form>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div
+          <m.div
             key="quote-success"
             role="status"
             aria-live="polite"
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="py-2"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="grid size-14 place-items-center rounded-md bg-[linear-gradient(180deg,#f2f2f2_0%,#c3bcbb_55%,#8a8a8a_100%)] text-[#1a1a1a]">
-              <CheckCircle2 aria-hidden="true" className="size-7" />
+            <span className="grid size-12 place-items-center rounded-[10px] bg-[#141414] text-white">
+              <CheckCircle2 aria-hidden="true" className="size-6" />
             </span>
-            <p className="pill-metal mt-5">Step 1 of 2 done</p>
-            <h3 className="mt-3 font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
+            <h3 className="display mt-4 text-[clamp(1.8rem,3.4vw,2.5rem)] text-[#141414]">
               Your email draft is ready.
             </h3>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#e8e8e8]">
+            <p className="mt-3 max-w-[56ch] text-[17px] leading-relaxed text-[#2b2e31]">
               We opened your email app with these details addressed to{" "}
-              <span className="font-mono text-[14px] text-[#c3bcbb]">{SITE.email}</span>. Review
-              the draft and press send. Your request is not sent until you do.
+              <span className="font-medium">{SITE.email}</span>. Review the draft and press send.
+              Your request is not sent until you do.
             </p>
 
-            <dl className="mt-7 grid gap-x-8 gap-y-4 rounded-[8px] border border-[#c3bcbb]/20 bg-black/60 p-5 sm:grid-cols-2 md:p-6">
+            <dl className="mt-6 grid gap-x-8 gap-y-4 border border-[#c9cdd2] bg-[#f7f7f5] p-5 sm:grid-cols-2">
               {(Object.keys(FIELD_IDS) as (keyof FormValues)[]).map((key) => (
                 <div key={key} className={key === "description" ? "sm:col-span-2" : undefined}>
-                  <dt className="label-mono text-[#c3bcbb]">{FIELD_LABELS[key]}</dt>
-                  <dd className="mt-1 break-words text-[15px] leading-relaxed text-white">
+                  <dt className="text-[13px] font-semibold uppercase tracking-[0.06em] text-[#55585c]">
+                    {FIELD_LABELS[key]}
+                  </dt>
+                  <dd className="mt-1 break-words text-[16px] leading-relaxed text-[#141414]">
                     {shownValues[key]}
                   </dd>
                 </div>
               ))}
             </dl>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Button
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button
                 type="button"
-                size="lg"
                 onClick={() => {
                   launchMailto(lastMailtoRef.current);
                   toast.info("Opening your email app again…");
                 }}
-                className={primaryButtonClass}
+                className="btn btn-orange"
               >
-                <Mail aria-hidden="true" className="size-4" />
+                <Mail aria-hidden="true" className="size-4 shrink-0" />
                 Open the email draft again
-              </Button>
-              <Button
-                type="button"
-                size="lg"
-                variant="outline"
-                onClick={startOver}
-                className={outlineButtonClass}
-              >
+              </button>
+              <button type="button" onClick={startOver} className="btn btn-line">
                 Start a new request
-              </Button>
+              </button>
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed text-[#c3bcbb]">
+            <p className="mt-5 text-[15px] leading-relaxed text-[#55585c]">
               No email app opened? Email us directly at{" "}
               <a
                 href={`mailto:${SITE.email}`}
-                className="font-mono text-[13px] text-[#c3bcbb] underline decoration-[#c3bcbb] decoration-2 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
+                className="break-all font-medium text-[#141414] underline decoration-[#c9cdd2] decoration-2 underline-offset-4 transition-colors hover:decoration-[#141414]"
               >
                 {SITE.email}
               </a>{" "}
               or call{" "}
               <a
                 href={SITE.phoneHref}
-                className="font-mono text-[13px] text-[#c3bcbb] underline decoration-[#c3bcbb] decoration-2 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
+                className="font-medium text-[#141414] underline decoration-[#c9cdd2] decoration-2 underline-offset-4 transition-colors hover:decoration-[#141414]"
               >
                 {SITE.phoneDisplay}
               </a>
               .
             </p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

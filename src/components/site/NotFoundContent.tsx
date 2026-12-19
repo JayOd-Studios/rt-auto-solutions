@@ -1,66 +1,89 @@
-import Image from "next/image";
 import Link from "next/link";
-import { asset } from "@/lib/asset";
+import { Phone } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { SERVICES } from "@/lib/services";
+import { ELECTRICAL_SERVICE } from "@/lib/services";
 
 /**
- * Branded 404 content, shared by /404/ and the static 404.html that GitHub Pages
- * serves for unknown paths. The transparent logo sits on the dark surface only.
+ * Plain 404 content, shared by /404/ and the static 404.html that GitHub Pages
+ * serves for unknown paths. Helpful links, call, hours and home. No decoration.
  */
 export default function NotFoundContent() {
+  const serviceNames = [...SERVICES.map((service) => service.name), ELECTRICAL_SERVICE.name];
+
   return (
-    <section className="section-dark relative mx-3 my-6 flex min-h-[78svh] items-center overflow-hidden rounded-[8px] pb-16 pt-28 text-white md:mx-6 md:my-8 md:pt-36">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_78%_18%,rgba(195,188,187,0.16),transparent_70%)]"
-      />
-      <div className="relative mx-auto w-full max-w-[1200px] px-5 md:px-10">
-        <Image
-          src={asset(SITE.logoTransparent)}
-          alt=""
-          width={1965}
-          height={1569}
-          className="logo-glow h-20 w-auto md:h-24"
-        />
-        <p className="pill-metal mt-8">404 — Page not found</p>
-        <h1 className="mt-5 max-w-[18ch] font-display text-[clamp(2.1rem,4.8vw,3.6rem)] font-bold leading-[1.05] tracking-[-0.025em] text-white">
+    <section className="bg-[#f7f7f5]">
+      <div className="mx-auto max-w-[1200px] px-5 pb-16 pt-12 md:px-8 md:pb-24 md:pt-16">
+        <p className="display text-[clamp(4rem,11vw,8rem)] leading-none text-[#55585c]" aria-hidden="true">
+          404
+        </p>
+        <h1 className="display mt-4 max-w-[14ch] text-[clamp(2.2rem,4.8vw,3.6rem)] text-[#141414]">
           We could not find that page.
         </h1>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-[#c3bcbb] md:text-lg">
-          The page may have moved, or the link may be wrong. Head back to the home page, or get in
-          touch and we will point you in the right direction.
+        <p className="mt-5 max-w-[52ch] text-[18px] leading-relaxed text-[#55585c]">
+          The page may have moved, or the link may be wrong. Head back to the home page, or call
+          the shop and we will point you in the right direction.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link href="/" className="btn-metal">
-            Back to Home
-            <span aria-hidden="true">→</span>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href="/" className="btn btn-ink">
+            Go to the home page
           </Link>
-          <Link href="/contact" className="btn-metal-ghost">
-            Contact us
-          </Link>
+          <a href={SITE.phoneHref} className="btn btn-orange">
+            <Phone aria-hidden="true" className="size-4 shrink-0" />
+            Call {SITE.phoneDisplay}
+          </a>
         </div>
 
-        <nav aria-label="Helpful links" className="mt-10 border-t border-[#c3bcbb]/15 pt-6">
-          <p className="label-mono text-[#c3bcbb]">Try one of these</p>
-          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
-            {[
-              { label: "Services", href: "/services" },
-              { label: "Service Details", href: "/service-details" },
-              { label: "Request a Quote", href: "/quote" },
-              { label: "About us", href: "/about" },
-            ].map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="inline-flex min-h-11 items-center font-mono text-[12px] uppercase tracking-[0.12em] text-[#e8e8e8] underline decoration-[#c3bcbb]/40 underline-offset-4 transition-colors hover:text-[#c3bcbb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c3bcbb]"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="mt-12 grid gap-8 border-t border-[#c9cdd2] pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <h2 className="text-[16px] font-semibold text-[#141414]">Services</h2>
+            <ul className="mt-2 space-y-1 text-[15px] leading-relaxed text-[#55585c]">
+              {serviceNames.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+            <Link href="/services" className="link-ink mt-2 text-[15px]">
+              See all services
+            </Link>
+          </div>
+          <div>
+            <h2 className="text-[16px] font-semibold text-[#141414]">Hours</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-[#55585c]">
+              Mon–Fri · 9:00 AM – 6:00 PM
+              <br />
+              Sat–Sun · Closed
+              <br />
+              Newfoundland time
+            </p>
+          </div>
+          <div>
+            <h2 className="text-[16px] font-semibold text-[#141414]">Call or email</h2>
+            <p className="mt-2 text-[15px] leading-relaxed">
+              <a href={SITE.phoneHref} className="inline-flex min-h-11 items-center font-medium text-[#141414] underline underline-offset-4">
+                {SITE.phoneDisplay}
+              </a>
+              <br />
+              <a
+                href={`mailto:${SITE.email}`}
+                className="inline-flex min-h-11 items-center break-all text-[#141414] underline underline-offset-4"
+              >
+                {SITE.email}
+              </a>
+            </p>
+          </div>
+          <div>
+            <h2 className="text-[16px] font-semibold text-[#141414]">Visit</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-[#55585c]">
+              61 Baird Place
+              <br />
+              St. John&apos;s, NL A1B 2A7
+            </p>
+            <Link href="/contact" className="link-ink mt-2 text-[15px]">
+              Contact and map
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

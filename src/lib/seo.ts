@@ -6,10 +6,9 @@ export const SITE_URL = SITE.siteUrl;
 export const OG_IMAGE = `${SITE_URL}assets/og-image.jpg`;
 export const OG_IMAGE_ALT = "A mechanic working on a car engine at RT Auto Solutions";
 
-export const DEFAULT_TITLE =
-  "RT Auto Solutions | Fast, Honest & Affordable Auto Repair in St. John's, NL";
+export const DEFAULT_TITLE = "RT Auto Solutions | Auto Repair in St. John's, NL";
 export const DEFAULT_DESCRIPTION =
-  "RT Auto Solutions is an auto repair shop at 61 Baird Place, St. John's, NL. Fast, honest and affordable repair for all makes and models: diagnostics, auto repair, brakes, tires, inspections, air conditioning and preventative maintenance. Open Monday to Friday, 9 AM to 6 PM.";
+  "RT Auto Solutions is an auto repair shop at 61 Baird Place, St. John's, NL. Diagnostics, repairs and routine maintenance for all makes and models: brakes, tires, inspections, air conditioning and oil changes. Open Monday to Friday, 9 AM to 6 PM.";
 
 /** Absolute canonical URL for a route path ("/" or "/about"). */
 export function canonicalUrl(path: string): string {
@@ -66,7 +65,7 @@ export const localBusinessData = {
   telephone: "+1-709-351-2408",
   email: SITE.email,
   description:
-    "Fast, honest and affordable auto repair in St. John's, Newfoundland. Diagnostics and repairs to routine maintenance for all makes and models.",
+    "Auto repair shop in St. John's, Newfoundland. Diagnostics, repairs and routine maintenance for all makes and models.",
   address: {
     "@type": "PostalAddress",
     streetAddress: SITE.address.street,
@@ -96,6 +95,5 @@ export const localBusinessData = {
       provider: { "@id": `${SITE_URL}#business` },
     },
   })),
-  slogan: "Fast, honest and affordable auto repair.",
   knowsLanguage: "en-CA",
 };

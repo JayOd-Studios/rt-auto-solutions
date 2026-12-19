@@ -9,67 +9,69 @@ Built with Next.js (App Router, static export) and deployed to GitHub Pages at
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Home: hero, services, why RT, process, call to action |
-| `/about` | About the shop, at-a-glance facts, photo band, promises, process, hours and contact |
-| `/services` | All seven services in an accordion with photos, each linking to a preselected quote, plus the basic electrical diagnostics note |
-| `/service-details` | One linkable section per service (`#vehicle-diagnostics`, `#auto-repair`, `#preventative-maintenance`, `#brakes`, `#tires`, `#inspections`, `#air-conditioning`, `#electrical`) with a photo header, what it covers, signs you need it and a preselected quote link |
-| `/project-details` | Gallery of the kinds of work we do, the eight services we take on (including Basic Electrical Diagnostics), and the four-step process |
-| `/quote` | Validated quote form that opens a mailto draft to inquiry@rt-autosolutions.ca; `?service=` preselects a service (all eight options) |
-| `/contact` | Address, shop photo, phone, email, hours with today highlighted, map link, LocalBusiness JSON-LD |
-| `/terms` | Plain terms for quotes and repairs |
-| `/privacy` | Plain privacy page for the quote form and contact details |
-| `/404` | Branded 404 page (also used by `app/not-found.tsx` and `out/404.html`); not linked in the nav or footer |
+| `/` | Home: utility strip (address, hours, phone), hero with owner photo and solid info panel, services ledger, how a job goes, FAQ, closing call band |
+| `/about` | How we work, shop facts, what we promise, contact and hours |
+| `/services` | Services ledger grouped by need: what is included, price logic, time logic, links |
+| `/service-details` | One section per service (`#diagnostics`, `#auto-repair`, `#maintenance`, `#brakes`, `#tires`, `#inspections`, `#air-conditioning`, `#electrical`): symptoms, what we check, the fix, price, time, FAQ, photo and a preselected quote link |
+| `/project-details` | Recent work: honest empty state (no job write-ups published yet), the work we take on, and how a job moves through the shop |
+| `/quote` | Three-step quote form (service and timing, vehicle, contact), validated step by step, opens a mailto draft to inquiry@rt-autosolutions.ca; `?service=` preselects any of the eight services |
+| `/contact` | Address, phone, email, hours table with today marked, Google Maps embed, LocalBusiness JSON-LD |
+| `/terms` | Plain terms for quotes and repairs, dated, 65ch column |
+| `/privacy` | Plain privacy page for the quote form and contact details, dated, 65ch column |
+| `/404` | Plain 404 with services, hours, call and home links (also used by `app/not-found.tsx` and `out/404.html`); not linked in the nav or footer |
 
-## Design
+## Design system
 
-Black, silver and white only, matching the logo. No blue, orange, yellow, purple or rainbow.
+- Colours: paper `#F7F7F5`, ink `#141414`, graphite `#1B1D1F` (header, footer, dark bands), silver hairline `#C9CDD2`, safety orange `#E85D04`
+- Orange is a flat accent for Call, Quote and active states only. No orange text on paper, no orange washes, no orange gradients
+- Type: one family, Archivo. Display uses the width axis (`font-stretch: 125%`, weights 700–800), text uses 400–500. Tabular numbers. Fluid `clamp()` scale, left aligned
+- Radius: buttons and inputs 6px, cards and panels 10px maximum, photos square. No pill shapes; only the mobile filter-free radio options use 6px boxes and the status dot is a 10px dot
+- Border or shadow, never both. Cards use a hairline border; nothing has a shadow
+- No gradients anywhere: no gradient text, buttons, banners, section washes or glows. No glass cards, no marquee, no section-number eyebrows, no hover lift
+- Motion: Lenis smooth scroll on desktop only (1024px+, off with reduced motion); Motion `LazyMotion` (`m` only) for the More info dropdown, mobile menu, quote step transitions and radios. `MotionConfig reducedMotion="user"` and a global reduced-motion rule turn all motion off. No GSAP
+- Photos: the owner's engine photo is the home hero. Stock photos from Pexels are secondary texture only, with subject-only captions, and are never captioned as the shop, team or customer work
+- Tokens and component classes live in `src/app/globals.css` (`.display`, `.display-mid`, `.btn`, `.btn-orange`, `.btn-ink`, `.btn-line`, `.btn-line-light`, `.link-ink`, `.link-inline`, `.card`, `.panel-dark`, `.photo`, `.faq`)
 
-- Silver metal gradient for headline accents and pills: `#f2f2f2` → `#c3bcbb` → `#8a8a8a`
-- Dark sections: black to charcoal gradient with a soft radial silver glow, set in panels with 8px corners
-- Light sections: white to `#f0efee`
-- Buttons: black-charcoal gradient with a silver border, 6px corners; hover turns silver gradient with black text
-- Cards and panels: gradient surface with a 1px silver gradient border, 8px corners maximum and soft shadows
-- Small corners only: buttons and inputs 6px, cards and photo frames 8px, badges and service labels 4px. No pill shapes. Hero, page headers and footer have straight edges
-- Photo frames with gentle hover zoom
-- Hero: owner photo with a black gradient overlay that fades into the next section, slow Ken Burns zoom and gentle parallax, silver gradient headline word by word, logo glow, floating glass cards (open/closed, hours, tap to call), scroll cue and service pills that animate in
-- Calm motion only: silver scroll progress bar, a slow service marquee of gradient badges, an animated beam on the process steps. All motion turns off with `prefers-reduced-motion`
-- Design tokens and component classes live in `src/app/globals.css` (`@layer components`): `.text-metal`, `.btn-metal`, `.btn-metal-ghost`, `.btn-metal-active`, `.card-metal`, `.card-dark`, `.glass-card`, `.pill-metal`, `.pill-outline`, `.section-dark`, `.section-light`, `.photo-frame`, `.logo-glow`, `.kenburns`
+## Photo shoot list (real photos still needed)
+
+These are the photos that should replace the stock texture once the owner can supply them:
+
+1. Shop exterior with signage and the 61 Baird Place frontage (day, overcast is fine)
+2. Service bays, wide and medium shots, clean and working
+3. Technicians working, with written consent (no faces looking at the camera)
+4. Diagnostics in use: scan tool, testing, a screen with no readable plate or customer data
+5. Old vs new parts, side by side on the bench (pads, rotors, filters, battery)
+6. Signage and entrance details (hours sign, door, logo)
+7. Owner or technician portrait, optional, with consent
+8. Real job photos for Project Details: vehicle (plate covered), problem, found, fixed, after
+
+Photos must not show readable plates, customer names or third-party logos. No smiling-at-camera stock poses.
 
 ## Assets
 
-- `public/assets/rt-auto-logo-on-black.png` — real logo, used in the header and footer on pure black
-- `public/assets/rt-auto-logo-transparent.png` — transparent logo, dark surfaces only (never on white)
-- `public/assets/hero-engine.jpg` — the owner's own photo, used as the home hero
+- `public/assets/rt-auto-logo-on-black.png` — real logo; sits in the graphite header and footer with `mix-blend-screen` so no black box shows
+- `public/assets/rt-auto-logo-transparent.png` — transparent logo (dark surfaces only)
+- `public/assets/hero-engine.jpg` — the owner's own photo, home hero
 - `public/assets/og-image.jpg` — 1200×630 social image made from the hero photo
 - `public/favicon-32.png`, `favicon-192.png`, `favicon-512.png`, `apple-touch-icon.png` — generated from the logo mark
-- `public/photos/*.jpg` — stock photos from Pexels (see credits below)
+- `public/photos/*.jpg` — stock photos from Pexels. Only the eight files in `src/lib/photos.ts` are used by the site
 
 ## Photo credits
 
-All stock photos are from [Pexels](https://www.pexels.com) under the Pexels License (free to use, no attribution required). They were downloaded at 1200px wide and resized to a maximum of 1400px. The registry is in `src/lib/photos.ts`.
+Stock photos are from [Pexels](https://www.pexels.com) under the Pexels License (free to use, no attribution required). Registry: `src/lib/photos.ts`.
 
 | File | Photographer | Pexels photo |
 | --- | --- | --- |
-| `service-diagnostics.jpg` | Daniel Andraski | https://www.pexels.com/photo/mechanic-working-with-car-engine-13065692/ |
-| `service-auto-repair.jpg` | Anna Shvets | https://www.pexels.com/photo/an-auto-mechanic-repairing-the-car-engine-4315572/ |
-| `service-maintenance.jpg` | Artem Podrez | https://www.pexels.com/photo/8985707/ |
-| `service-brakes.jpg` | Gustavo Fring | https://www.pexels.com/photo/6870300/ |
-| `service-tires.jpg` | Erik Mclean | https://www.pexels.com/photo/41253544/ |
-| `service-inspections.jpg` | Artem Podrez | https://www.pexels.com/photo/8986138/ |
-| `service-air-conditioning.jpg` | Asm Arif | https://www.pexels.com/photo/7540410/ |
-| `service-electrical.jpg` | Julia Avamotive | https://www.pexels.com/photo/6473244/ |
-| `shop-interior.jpg` | Renee Razumov | https://www.pexels.com/photo/33814732/ |
-| `shop-lift.jpg` | Renee Razumov | https://www.pexels.com/photo/33814736/ |
-| `hands-engine.jpg` | Anna Shvets | https://www.pexels.com/photo/4315571/ |
-| `engine-hands-close.jpg` | Anna Shvets | https://www.pexels.com/photo/4315573/ |
-| `brake-disc.jpg` | agustin olmedo | https://www.pexels.com/photo/30470930/ |
-| `brake-caliper.jpg` | Erik Mclean | https://www.pexels.com/photo/34277926/ |
-| `tire-change.jpg` | Erik Mclean | https://www.pexels.com/photo/41253545/ |
-| `wheel-close.jpg` | Artem Podrez | https://www.pexels.com/photo/8986147/ |
-| `engine-bay.jpg` | Sergey Meshkov | https://www.pexels.com/photo/8478228/ |
-| `diagnostic-tool.jpg` | Daniel Andraski | https://www.pexels.com/photo/13065692/ |
-| `car-lift.jpg` | Artem Podrez | https://www.pexels.com/photo/8985514/ |
-| `battery.jpg` | JS Leng | https://www.pexels.com/photo/4374843/ |
+| `engine-bay.jpg` | Sergey Meshkov | https://www.pexels.com/photo/open-hood-of-a-car-8478228/ |
+| `hands-engine.jpg` | Anna Shvets | https://www.pexels.com/photo/an-auto-mechanic-repairing-the-car-engine-4315571/ |
+| `service-maintenance.jpg` | Artem Podrez | https://www.pexels.com/photo/a-mechanic-fixing-a-car-8985707/ |
+| `brake-disc.jpg` | agustin olmedo | https://www.pexels.com/photo/automotive-brake-maintenance-in-workshop-30470930/ |
+| `brake-caliper.jpg` | Erik Mclean | https://www.pexels.com/photo/close-up-of-car-brake-caliper-and-disc-34277926/ |
+| `tire-change.jpg` | Erik Mclean | https://www.pexels.com/photo/winter-tire-maintenance-with-socket-wrench-41253545/ |
+| `service-brakes.jpg` | Gustavo Fring | https://www.pexels.com/photo/a-person-fixing-a-car-6870300/ |
+| `service-air-conditioning.jpg` | Asm Arif | https://www.pexels.com/photo/close-up-of-air-conditioning-in-car-7540410/ |
+
+Unused stock files in `public/photos/` (for example `service-inspections.jpg`, `service-diagnostics.jpg`, `service-tires.jpg`, `shop-*.jpg`, `battery.jpg`) are kept in the repo but not referenced.
 
 ## Development
 
@@ -89,7 +91,8 @@ which builds and publishes `out/` to GitHub Pages.
 
 Only confirmed facts are used: address, phone, email, hours (Mon–Fri 9 AM–6 PM), the seven
 services, and that electrical work is limited to basic electrical diagnostics. No ratings,
-prices, certifications or invented projects are shown. The Project Details gallery shows
-the kinds of work we do, not claimed jobs, customers or results. Items that still need owner
-confirmation (real job photos, payment and warranty terms, privacy retention details) are
-listed in the handover notes.
+prices, certifications, years in business, team sizes or invented projects are shown. Every
+service price reads "Quoted after inspection" and every time reads "Confirmed when you book".
+
+Still needs owner confirmation: Terms and Privacy wording (both dated December 19, 2026),
+real job write-ups for Project Details, and the photo shoot list above.

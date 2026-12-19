@@ -19,11 +19,10 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessData) }}
       />
       <PageHeader
-        label="Contact"
-        title="Find the shop on Baird Place."
+        title="Contact"
         intro="Call, email or drop in during shop hours. We are at 61 Baird Place in St. John's, Newfoundland."
       />
-      <ContactSection />
+      <ContactSection heading="Find the shop on Baird Place." />
       <CtaBand
         title="Have a question before you book?"
         body="Send the quote form with a few details and we will get back to you during shop hours. For anything urgent, call the shop and we will help right away."

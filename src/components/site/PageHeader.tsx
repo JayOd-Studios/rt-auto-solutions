@@ -1,52 +1,30 @@
 import type { ReactNode } from "react";
-import { BlurFade } from "@/components/ui/blur-fade";
 
 /**
- * Dark gradient page banner used at the top of every inner page. It sits
- * behind the fixed black header, so the logo and navigation stay readable.
+ * Inner-page heading on paper: left-aligned expanded display title, one plain
+ * intro line and a hairline base. No banner gradient, no pill, no glow.
  */
 export default function PageHeader({
-  label,
   title,
   intro,
   children,
 }: {
-  label: string;
   title: ReactNode;
   intro?: ReactNode;
   children?: ReactNode;
 }) {
   return (
-    <section className="section-dark relative overflow-hidden pb-14 pt-28 text-white md:pb-20 md:pt-36">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_75%_at_85%_0%,rgba(195,188,187,0.16),transparent_70%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 size-72 rounded-full bg-[radial-gradient(circle,rgba(195,188,187,0.1),transparent_70%)]"
-      />
-      <div className="relative mx-auto max-w-[1200px] px-5 md:px-8">
-        <BlurFade>
-          <p className="pill-metal">{label}</p>
-        </BlurFade>
-        <BlurFade delay={0.06} offset={8}>
-          <h1 className="mt-5 max-w-[22ch] font-display text-[clamp(2.1rem,4.8vw,3.6rem)] font-bold leading-[1.05] tracking-[-0.025em] text-white">
-            {title}
-          </h1>
-        </BlurFade>
+    <section className="border-b border-[#c9cdd2] bg-[#f7f7f5] pb-10 pt-10 md:pb-14 md:pt-14">
+      <div className="mx-auto max-w-[1200px] px-5 md:px-8">
+        <h1 className="display max-w-[16ch] text-[clamp(2.4rem,5.6vw,4.2rem)] text-[#141414]">
+          {title}
+        </h1>
         {intro && (
-          <BlurFade delay={0.1} offset={8}>
-            <div className="mt-5 max-w-2xl text-base leading-relaxed text-[#c3bcbb] md:text-lg">
-              {intro}
-            </div>
-          </BlurFade>
+          <p className="mt-5 max-w-[58ch] text-[18px] leading-relaxed text-[#55585c] md:text-[19px]">
+            {intro}
+          </p>
         )}
-        {children && (
-          <BlurFade delay={0.14} offset={8}>
-            <div className="mt-7">{children}</div>
-          </BlurFade>
-        )}
+        {children && <div className="mt-6">{children}</div>}
       </div>
     </section>
   );

@@ -11,6 +11,8 @@ export const metadata = pageMetadata({
   path: "/terms",
 });
 
+export const LAST_UPDATED = "December 19, 2026";
+
 const SECTIONS = [
   {
     title: "Quotes are estimates",
@@ -46,9 +48,7 @@ const SECTIONS = [
   },
   {
     title: "Questions about these terms",
-    body: [
-      `Call ${SITE.phoneDisplay} or email ${SITE.email} and we will be glad to help.`,
-    ],
+    body: [`Call ${SITE.phoneDisplay} or email ${SITE.email} and we will be glad to help.`],
   },
 ];
 
@@ -56,49 +56,40 @@ export default function TermsPage() {
   return (
     <>
       <PageHeader
-        label="Terms"
-        title="Terms for quotes and repairs."
+        title="Terms"
         intro="Plain terms for how we handle quotes and repair work at RT Auto Solutions. If anything is unclear, ask us before work begins."
       />
 
-      <section className="section-light py-14 text-[#1a1a1a] md:py-20">
+      <section className="bg-[#f7f7f5] py-12 md:py-16">
         <div className="mx-auto max-w-[1200px] px-5 md:px-8">
-          <div className="max-w-3xl">
-            <div className="flex flex-col gap-4">
-              {SECTIONS.map((section, index) => (
-                <section key={section.title} className="card-metal p-5 md:p-8">
-                  <div className="flex items-start gap-4 md:gap-5">
-                    <span className="pill-metal mt-0.5 shrink-0" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h2 className="font-display text-[clamp(1.35rem,2.2vw,1.7rem)] font-bold leading-[1.15] tracking-[-0.015em] text-[#1a1a1a]">
-                        {section.title}
-                      </h2>
-                      {section.body.map((paragraph) => (
-                        <p key={paragraph} className="mt-3 text-base leading-relaxed text-[#1a1a1a]">
-                          {paragraph}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              ))}
-            </div>
+          <article className="max-w-[65ch]">
+            <p className="text-[15px] text-[#55585c]">Last updated: {LAST_UPDATED}</p>
 
-            <div className="card-metal mt-4 px-5 py-5 md:px-7">
-              <p className="text-[15px] leading-relaxed text-[#1a1a1a]">
-                See also our{" "}
-                <Link
-                  href="/privacy"
-                  className="font-medium underline decoration-[#6b6b6b] decoration-2 underline-offset-4 transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b6b6b]"
-                >
-                  Privacy page
-                </Link>{" "}
-                for how we handle the details you send us.
-              </p>
-            </div>
-          </div>
+            {SECTIONS.map((section) => (
+              <section key={section.title} className="mt-8 border-t border-[#c9cdd2] pt-6">
+                <h2 className="display-mid text-[24px] text-[#141414]">{section.title}</h2>
+                {section.body.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="mt-3 break-words text-[17px] leading-[1.7] text-[#2b2e31]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </section>
+            ))}
+
+            <p className="mt-8 border-t border-[#c9cdd2] pt-6 text-[16px] leading-relaxed text-[#2b2e31]">
+              See also our{" "}
+              <Link
+                href="/privacy"
+                className="link-inline font-medium text-[#141414] underline decoration-[#c9cdd2] decoration-2 underline-offset-4 transition-colors hover:decoration-[#141414]"
+              >
+                Privacy page
+              </Link>{" "}
+              for how we handle the details you send us.
+            </p>
+          </article>
         </div>
       </section>
 

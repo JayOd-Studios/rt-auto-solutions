@@ -23,7 +23,7 @@ export const SITE = {
 /** Main navigation, in order. */
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About us", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
 ] as const;
 
@@ -33,7 +33,7 @@ export const CONTACT_LINK = { label: "Contact", href: "/contact" } as const;
 export const MORE_LINKS = [
   { label: "Service Details", href: "/service-details" },
   { label: "Project Details", href: "/project-details" },
-  { label: "Quote Form", href: "/quote" },
+  { label: "Quote", href: "/quote" },
   { label: "Terms", href: "/terms" },
   { label: "Privacy", href: "/privacy" },
 ] as const;

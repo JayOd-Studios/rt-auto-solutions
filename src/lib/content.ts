@@ -19,9 +19,6 @@ export const PROMISES = [
   },
 ] as const;
 
-export const PROMISE_STATEMENT =
-  "A clear price before work starts. Every repair explained in plain language. Whatever you drive, we tell you straight what it needs. Every vehicle treated like our own, and every customer like family.";
-
 export const PROCESS_STEPS = [
   {
     n: "01",
@@ -45,14 +42,30 @@ export const PROCESS_STEPS = [
   },
 ] as const;
 
-/** Gallery on Project Details: kinds of work, with honest captions (no fake jobs). */
-export const WORK_GALLERY = [
-  { photo: "brake-disc", label: "Brake inspection", note: "Wheels off, pads and rotors checked." },
-  { photo: "diagnostic-tool", label: "Diagnostics", note: "Testing to find the cause, not just the symptom." },
-  { photo: "tire-change", label: "Tire changeovers", note: "Seasonal swaps, rotation and pressure checks." },
-  { photo: "hands-engine", label: "Engine repairs", note: "Repairs explained before work starts." },
-  { photo: "service-maintenance", label: "Oil and filter changes", note: "Routine care that keeps small problems small." },
-  { photo: "brake-caliper", label: "Brake repairs", note: "Pads, rotors and brake feel." },
-  { photo: "battery", label: "Battery and charging checks", note: "Basic electrical diagnostics only." },
-  { photo: "car-lift", label: "Vehicle on the lift", note: "Inspections and under-vehicle checks." },
+/** Home FAQ. Every answer is built only from facts already stated on the site. */
+export const HOME_FAQS = [
+  {
+    q: "Do you work on all makes and models?",
+    a: "Yes. Cars, SUVs and trucks of every make. Whatever you drive, we will tell you straight what it needs.",
+  },
+  {
+    q: "How do I get a price?",
+    a: "Call, email or send the quote form. We inspect the vehicle first, then give you a clear price before any work starts. A quote over the phone is an estimate until we see the vehicle.",
+  },
+  {
+    q: "When are you open?",
+    a: "Monday to Friday, 9:00 AM to 6:00 PM. Closed Saturday and Sunday. Hours follow Newfoundland time.",
+  },
+  {
+    q: "Do I need an appointment?",
+    a: "Walk-ins are welcome during shop hours. Calling ahead helps us plan the time for your vehicle.",
+  },
+  {
+    q: "Do you do electrical work?",
+    a: "We do basic electrical diagnostics only: starting, charging, battery and lighting concerns. Tell us what is happening and we will say plainly whether it is something we can take on.",
+  },
+  {
+    q: "How does the quote form work?",
+    a: "It opens your email app with a draft addressed to inquiry@rt-autosolutions.ca. Nothing is sent from this website until you press send in your email app.",
+  },
 ] as const;

@@ -11,6 +11,8 @@ export const metadata = pageMetadata({
   path: "/privacy",
 });
 
+const LAST_UPDATED = "December 19, 2026";
+
 const SECTIONS = [
   {
     title: "What we receive",
@@ -34,9 +36,7 @@ const SECTIONS = [
   },
   {
     title: "Cookies and tracking",
-    body: [
-      "This website does not use cookies, analytics or advertising trackers.",
-    ],
+    body: ["This website does not use cookies, analytics or advertising trackers."],
   },
   {
     title: "Sharing your information",
@@ -56,49 +56,40 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader
-        label="Privacy"
-        title="Your information and how we use it."
+        title="Privacy"
         intro="Plain privacy information for the quote form and contact details at RT Auto Solutions. If you have a question, ask us and we will be glad to help."
       />
 
-      <section className="section-light py-14 text-[#1a1a1a] md:py-20">
+      <section className="bg-[#f7f7f5] py-12 md:py-16">
         <div className="mx-auto max-w-[1200px] px-5 md:px-8">
-          <div className="max-w-3xl">
-            <div className="flex flex-col gap-4">
-              {SECTIONS.map((section, index) => (
-                <section key={section.title} className="card-metal p-5 md:p-8">
-                  <div className="flex items-start gap-4 md:gap-5">
-                    <span className="pill-metal mt-0.5 shrink-0" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <h2 className="font-display text-[clamp(1.35rem,2.2vw,1.7rem)] font-bold leading-[1.15] tracking-[-0.015em] text-[#1a1a1a]">
-                        {section.title}
-                      </h2>
-                      {section.body.map((paragraph) => (
-                        <p key={paragraph} className="mt-3 break-words text-base leading-relaxed text-[#1a1a1a]">
-                          {paragraph}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              ))}
-            </div>
+          <article className="max-w-[65ch]">
+            <p className="text-[15px] text-[#55585c]">Last updated: {LAST_UPDATED}</p>
 
-            <div className="card-metal mt-4 px-5 py-5 md:px-7">
-              <p className="text-[15px] leading-relaxed text-[#1a1a1a]">
-                See also our{" "}
-                <Link
-                  href="/terms"
-                  className="font-medium underline decoration-[#6b6b6b] decoration-2 underline-offset-4 transition-colors hover:text-[#6b6b6b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6b6b6b]"
-                >
-                  Terms page
-                </Link>{" "}
-                for how we handle quotes and repairs.
-              </p>
-            </div>
-          </div>
+            {SECTIONS.map((section) => (
+              <section key={section.title} className="mt-8 border-t border-[#c9cdd2] pt-6">
+                <h2 className="display-mid text-[24px] text-[#141414]">{section.title}</h2>
+                {section.body.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="mt-3 break-words text-[17px] leading-[1.7] text-[#2b2e31]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </section>
+            ))}
+
+            <p className="mt-8 border-t border-[#c9cdd2] pt-6 text-[16px] leading-relaxed text-[#2b2e31]">
+              See also our{" "}
+              <Link
+                href="/terms"
+                className="link-inline font-medium text-[#141414] underline decoration-[#c9cdd2] decoration-2 underline-offset-4 transition-colors hover:decoration-[#141414]"
+              >
+                Terms page
+              </Link>{" "}
+              for how we handle quotes and repairs.
+            </p>
+          </article>
         </div>
       </section>
 

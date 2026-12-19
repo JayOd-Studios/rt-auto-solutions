@@ -1,40 +1,41 @@
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { SITE } from "@/lib/site";
 
 /**
- * Sticky mobile action bar: tap-to-call and request-a-quote, both buttons with 6px corners.
- * EFFECT: "Sticky Bar" — fixed panel that stays above the page on small screens.
+ * Sticky mobile bar: Call | Quote | Directions. Call and Quote use the flat
+ * safety orange / ink fills; Directions is a white outline on graphite.
+ * Every target is at least 48px tall.
  */
 export default function MobileActionBar() {
   return (
     <div
       role="region"
       aria-label="Quick actions"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#c3bcbb]/25 bg-[linear-gradient(180deg,#111111_0%,#000000_100%)] px-3 pb-[calc(0.55rem+env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-16px_36px_-14px_rgba(0,0,0,0.85)] md:hidden"
+      className="on-dark fixed inset-x-0 bottom-0 z-50 border-t border-[#c9cdd2]/30 bg-[#1b1d1f] px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 md:hidden"
     >
-      <div className="mx-auto grid max-w-xl grid-cols-[1.15fr_1fr] gap-2.5">
+      <div className="mx-auto grid max-w-xl grid-cols-3 gap-2">
         <a
           href={SITE.phoneHref}
           aria-label={`Call RT Auto Solutions at ${SITE.phoneDisplay}`}
-          className="flex min-h-[52px] items-center justify-center gap-2.5 rounded-md border border-[#c3bcbb]/35 bg-[linear-gradient(180deg,#1c1c1c_0%,#080808_100%)] px-3 text-white transition-colors active:bg-[#1a1a1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c3bcbb]"
+          className="btn btn-orange min-h-[48px] px-2 text-[15px]"
         >
-          <Phone aria-hidden="true" className="size-4 shrink-0 text-[#c3bcbb]" />
-          <span className="flex flex-col leading-tight">
-            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#c3bcbb]">
-              Call the shop
-            </span>
-            <span className="whitespace-nowrap font-display text-[16px] font-semibold leading-none tracking-[-0.01em] text-white">
-              +1 (709) 351-2408
-            </span>
-          </span>
+          <Phone aria-hidden="true" className="size-4 shrink-0" />
+          Call
         </a>
-        <Link href="/quote" className="btn-metal min-h-[52px] px-3 text-[10.5px] tracking-[0.1em]">
-          Request a Quote
-          <span aria-hidden="true" className="text-sm leading-none">
-            →
-          </span>
+        <Link href="/quote" className="btn btn-line-light min-h-[48px] px-2 text-[15px]">
+          Quote
         </Link>
+        <a
+          href={SITE.mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Directions to 61 Baird Place, St. John's"
+          className="btn btn-line-light min-h-[48px] px-2 text-[15px]"
+        >
+          <MapPin aria-hidden="true" className="size-4 shrink-0" />
+          Directions
+        </a>
       </div>
     </div>
   );

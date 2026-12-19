@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 import { getStJohnsParts } from "@/lib/hours";
 import { HOURS } from "@/lib/site";
 
 /**
- * "Hours Ledger": today's row is computed in America/St_Johns and marked with a
- * dark rounded fill, bold type and a visible "Today" tag (never colour alone).
+ * Shop hours table. Today's row is computed in America/St_Johns and marked
+ * with an ink fill, bold type and a visible "Today" tag (never colour alone).
  */
 export default function HoursTable() {
   const [today, setToday] = useState<number | null>(null);
@@ -21,15 +20,13 @@ export default function HoursTable() {
   }, []);
 
   return (
-    <div className="card-metal px-5 py-6 text-[#1a1a1a] md:px-8 md:py-8">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#6b6b6b]/25 pb-4">
-        <h3 className="font-display text-2xl font-bold leading-none tracking-[-0.02em] text-[#1a1a1a] md:text-[1.7rem]">
-          Shop hours
-        </h3>
-        <p className="label-mono text-[#6b6b6b]">Newfoundland time</p>
+    <div className="card px-5 py-6 text-[#141414] md:px-7 md:py-7">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#c9cdd2] pb-3">
+        <h3 className="display-mid text-[26px]">Shop hours</h3>
+        <p className="text-[14px] text-[#55585c]">Newfoundland time</p>
       </div>
 
-      <table className="mt-3 w-full border-collapse text-left">
+      <table className="mt-2 w-full border-collapse text-left">
         <caption className="sr-only">
           RT Auto Solutions shop hours in Newfoundland time. Monday to Friday, 9:00 AM to 6:00
           PM. Closed Saturday and Sunday.
@@ -38,13 +35,13 @@ export default function HoursTable() {
           <tr>
             <th
               scope="col"
-              className="label-mono border-b border-[#6b6b6b]/20 py-3 pl-1 text-left text-[#6b6b6b]"
+              className="border-b border-[#c9cdd2] py-2 text-[13px] font-semibold uppercase tracking-[0.06em] text-[#55585c]"
             >
               Day
             </th>
             <th
               scope="col"
-              className="label-mono border-b border-[#6b6b6b]/20 py-3 pr-1 text-right text-[#6b6b6b]"
+              className="border-b border-[#c9cdd2] py-2 text-right text-[13px] font-semibold uppercase tracking-[0.06em] text-[#55585c]"
             >
               Hours
             </th>
@@ -58,39 +55,27 @@ export default function HoursTable() {
                 key={day.name}
                 data-hours-row={day.short}
                 data-today={isToday ? "true" : undefined}
-                className={cn("border-b border-[#6b6b6b]/15 last:border-b-0", isToday && "text-white")}
+                className={cn(
+                  "border-b border-[#c9cdd2]/60 last:border-b-0",
+                  isToday && "bg-[#141414] text-white",
+                )}
               >
-                <th scope="row" className="py-1.5 pl-1 text-left align-middle">
-                  <span
-                    className={cn(
-                      "flex flex-wrap items-center gap-2.5 rounded-[4px] py-2 pl-3 pr-2",
-                      isToday && "bg-[#1a1a1a]",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "font-display text-lg font-semibold leading-none tracking-[-0.01em] md:text-xl",
-                        day.closed && !isToday ? "text-[#6b6b6b]" : "text-inherit",
-                      )}
-                    >
-                      {day.name}
-                    </span>
+                <th scope="row" className="py-0 pl-3 text-left align-middle font-normal">
+                  <span className="flex flex-wrap items-center gap-2.5 py-2.5">
+                    <span className="text-[16px] font-semibold">{day.name}</span>
                     {isToday && (
-                      <Badge
-                        variant="outline"
-                        className="h-auto rounded-[4px] border-white/80 bg-transparent px-2 py-1 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-white"
-                      >
+                      <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#f7f7f5]">
                         Today
-                      </Badge>
+                      </span>
                     )}
                   </span>
                 </th>
-                <td className="py-1.5 pr-1 text-right align-middle">
+                <td className="py-0 pr-3 text-right align-middle">
                   <span
                     className={cn(
-                      "inline-block rounded-[4px] py-2 pl-2 pr-3 font-mono text-[13px] tracking-[0.02em] md:text-sm",
-                      isToday && "bg-[#1a1a1a] font-semibold",
-                      day.closed && !isToday ? "text-[#6b6b6b]" : "text-inherit",
+                      "inline-block py-2.5 text-[15px]",
+                      isToday && "font-semibold",
+                      day.closed && !isToday && "text-[#55585c]",
                     )}
                   >
                     {day.hours}
@@ -102,9 +87,8 @@ export default function HoursTable() {
         </tbody>
       </table>
 
-      <p className="mt-5 border-t border-[#6b6b6b]/20 pt-4 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.12em] text-[#6b6b6b]">
-        Walk-ins are welcome during shop hours. Hours follow Newfoundland time
-        (America/St_Johns).
+      <p className="mt-4 border-t border-[#c9cdd2] pt-3 text-[14px] leading-relaxed text-[#55585c]">
+        Walk-ins are welcome during shop hours. Hours follow Newfoundland time.
       </p>
     </div>
   );
